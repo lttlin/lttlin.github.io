@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lttlin.github.io/sitemap.xml
