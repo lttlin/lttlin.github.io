@@ -89,7 +89,7 @@ export const experiments = [
       ],
       [
         "Hide the guides. Follow the horizon across the central join.",
-        "关闭接缝标记，沿着地平线看中间的接缝。"
+        "关闭「显示辅助线和定位标记」，沿地平线查看中间的接缝。"
       ],
       [
         "Compare the repeat with Mirror. Check whether the symmetry suits your material.",
@@ -144,8 +144,8 @@ export const experiments = [
     ],
     "steps": [
       [
-        "Choose Ferry and set the plain area to 50%.",
-        "选海港，把纯色占比调到 50%。"
+        "Choose Ferry. Set the left side to Flat colors and move the divider to 50%.",
+        "选择「海港」，把左侧画面切到「纯色块」，拖动分界线到 50%。"
       ],
       [
         "Raise Dither and look at the sky on the right.",
@@ -223,7 +223,7 @@ export const experiments = [
       ],
       "body": [
         "Choose Flat sea. Add a few coral columns and switch to Paint for the shallow areas.",
-        "从海面开始堆几块珊瑚，再切到着色添上浅滩。"
+        "点「清空为海面」，堆几块珊瑚，再切到「着色」添上浅滩。"
       ]
     },
     "question": [

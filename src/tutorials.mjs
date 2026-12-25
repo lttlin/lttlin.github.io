@@ -74,7 +74,7 @@ export const tutorials = {
     title: ['Inspect a seam pixel by pixel', '放大接缝，核对两侧像素'],
     body: [
       'On the sample, choose Left / right and select the gap at Y = 466–470. The zoom view pairs pixel (799, 466) with (0, 466) on the next tile. Step through the rows to compare their colors.',
-      '在示例里选择「左右」，点差值列表里的 Y = 466–470。放大图会把 (799, 466) 和下一块的 (0, 466) 并排显示。逐行移动，查看两侧颜色的差别。'
+      '在示例里选择「左右边」，点差值列表里的 Y = 466–470。放大图会把 (799, 466) 和下一块的 (0, 466) 并排显示。逐行移动，查看两侧颜色的差别。'
     ]
   },
   DitherHarbor: {
