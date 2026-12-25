@@ -125,3 +125,7 @@ footer{flex-wrap:wrap;padding:20px 0 26px;gap:10px}footer span{order:3;width:100
 .guide .sky:before,.guide .sky:after{background-size:max(1700px,100%) auto;background-position:center top}
 .guide .sky:after{background-image:linear-gradient(#0b132733,#0b132788),url(dawn.svg)}
 @media(min-width:651px) and (max-width:1280px){.home .sky header{height:60px}}
+
+@media(min-width:801px) and (max-width:1180px){.groups{gap:14px}.groups button{font-size:13px}.search input{width:105px}.controls{gap:14px}}
+@media(min-width:801px) and (max-width:970px){.controls{flex-direction:column;align-items:stretch;gap:12px;padding-bottom:0}.search{order:-1}.groups{justify-content:space-between}.groups button:after{bottom:0}}
+@media(max-width:650px){.groups{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:0 18px;overflow:visible}.groups button,.groups button:lang(zh){font-size:14px;line-height:37px}.guide h1{font-size:clamp(25px,7.6vw,38px);letter-spacing:-.055em}.intro p:lang(zh){font-size:14px}}

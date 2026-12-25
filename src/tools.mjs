@@ -1,3 +1,4 @@
+import { experiments } from './experiments.mjs'
 // In each pair English comes first, followed by Simplified Chinese.
 export const tools = [
   {
@@ -14,7 +15,7 @@ export const tools = [
     ],
     followUp: { title: ["Backtrack in a playtest", "退回拾取钥匙前"], body: ["Collect a key in Playtest. Press Z or choose Step back to return to the previous tile. The matching door locks again. Only the last 256 moves are available.", "进入试玩，捡起钥匙后按 Z 或点「退一步」。角色回到上一格，同色门重新锁上。试玩可回退最近 256 个有效步，不影响地图编辑记录。"] },
     question: ['How do I fix a key trapped behind its own door?', '怎么修复钥匙被锁在自己门后的关卡？'],
-    answer: ['In Sealed Vault, the gold door at (10, 8) blocks the key at (12, 9). Move that key to (13, 2) and replay the solution. Coordinates start at the top left.', '打开第三个示例「倒锁密室」。金门 (10, 8) 挡住了 (12, 9) 的钥匙。从左上角开始计数，将钥匙挪到 (13, 2)，就能回放通关路线。'],
+    answer: ['In Sealed Vault, the gold door at (10, 8) blocks the key at (12, 9). Erase the key, place it at (9, 7) and replay the 32-step escape. Coordinates start at the top left.', '打开第三个示例「倒锁密室」。金门 (10, 8) 挡住了 (12, 9) 的钥匙。从左上角开始计数，擦去原钥匙，放到 (9, 7)，就能回放 32 步的通关路线。'],
     note: ['Export the map as JSON before changing devices. A diagnostic report cannot restore a level.', '换设备前请导出地图 JSON。诊断报告不能用来恢复关卡。']
   },
   {
@@ -35,7 +36,7 @@ export const tools = [
     note: ['Use a browser with WebGL 2 for the 3D view. The repository also includes a batch command.', '交互预览需要 WebGL 2。仓库还提供批量生成命令。']
   },
   {
-    id: 'PixelForge', group: 1, image: 'editor.png', zhImage: 'editor.zh-CN.png', icon: 'public/flame.svg',
+    id: 'SprigFrames', former: 'PixelForge', group: 1, image: 'editor.png', zhImage: 'editor.zh-CN.png', icon: 'public/flame.svg',
     topics: 'pixel-art sprite-sheet animation gamedev',
     title: ['Pixel art editor and sprite sheet generator', '像素画编辑与精灵图集生成器'],
     pitch: ['Paint a six-frame loop and export a transparent sprite sheet with frame data.', '绘制六帧循环动画，导出透明精灵图和帧数据。'],
@@ -52,7 +53,7 @@ export const tools = [
     note: ['Save a .pixelforge project to keep your palette order and playback speed. A PNG alone has no frame timing.', '保存 .pixelforge 工程可保留调色板顺序和播放速度。PNG 本身不含帧时长。']
   },
   {
-    id: 'OpenMotion', group: 2, image: 'workbench.png', zhImage: 'workbench.zh-CN.png', icon: 'src/mark.svg',
+    id: 'BounceQuill', former: 'OpenMotion', group: 2, image: 'workbench.png', zhImage: 'workbench.zh-CN.png', icon: 'src/mark.svg',
     topics: 'animation spring-physics react vue',
     title: ['Spring animation playground for React, Vue and HTML', 'React、Vue 和 HTML 弹簧动效调试台'],
     pitch: ['Tune a spring by feel, then take the interaction home as HTML, React or Vue.', '拖动试手感，调好弹簧参数后导出 HTML、React 或 Vue 组件。'],
@@ -137,7 +138,7 @@ export const tools = [
     note: ['The interface is in Simplified Chinese. Review private query parameters and paths before sharing Markdown.', '界面为简体中文。分享 Markdown 前请检查链接参数和路径中是否有私人信息。']
   },
   {
-    id: 'MathPlayground', group: 4, image: 'preview.png', zhImage: 'preview-zh.png', icon:'public/mark.svg',
+    id: 'ProofKite', former: 'MathPlayground', group: 4, image: 'preview.png', zhImage: 'preview-zh.png', icon:'public/mark.svg',
     topics: 'mathematics geometry calculus linear-algebra',
     title: ['Interactive geometry, matrices and calculus lab', '几何、矩阵与微积分交互实验室'],
     pitch: ['Drag a vertex, transform a square or watch a secant approach a tangent.', '拖动顶点、变换正方形，或观察割线如何逼近切线。'],
@@ -152,5 +153,6 @@ export const tools = [
     question: ['Can I send a classmate the same experiment?', '能把相同的实验发给同学吗？'],
     answer: ['Copy the experiment code beside Reset and paste it into the same menu on another device. It shares parameters without sharing practice answers.', '点击重置旁的图标复制实验短码，在另一台设备打开相同菜单粘贴即可。短码只包含实验参数，不含练习答案。'],
     note: ['Drag the handles or focus one with Tab and use the arrow keys. Hold Shift to take larger steps.', '拖动控制点，或按 Tab 选中控制点后用方向键微调。按住 Shift 可增大步长。']
-  }
+  },
+  ...experiments
 ]

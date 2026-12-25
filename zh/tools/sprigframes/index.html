@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d1225">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>SprigFrames — 像素画编辑与精灵图集生成器</title>
+<meta name="description" content="绘制六帧循环动画，导出透明精灵图和帧数据。让画笔和橡皮跨过边缘，在 3 × 3 拼接预览中检查接缝。用共享调色板逐帧编辑。">
+<link rel="canonical" href="https://lttlin.github.io/zh/tools/sprigframes/">
+<link rel="alternate" hreflang="en" href="https://lttlin.github.io/tools/sprigframes/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lttlin.github.io/zh/tools/sprigframes/">
+<link rel="alternate" hreflang="x-default" href="https://lttlin.github.io/tools/sprigframes/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="lttlin">
+<meta property="og:title" content="SprigFrames — 像素画编辑与精灵图集生成器">
+<meta property="og:description" content="绘制六帧循环动画，导出透明精灵图和帧数据。让画笔和橡皮跨过边缘，在 3 × 3 拼接预览中检查接缝。用共享调色板逐帧编辑。">
+<meta property="og:url" content="https://lttlin.github.io/zh/tools/sprigframes/">
+<meta property="og:image" content="https://lttlin.github.io/share/SprigFrames.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SprigFrames · Pixel art editor and sprite sheet generator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SprigFrames — 像素画编辑与精灵图集生成器">
+<meta name="twitter:description" content="绘制六帧循环动画，导出透明精灵图和帧数据。让画笔和橡皮跨过边缘，在 3 × 3 拼接预览中检查接缝。用共享调色板逐帧编辑。">
+<meta name="twitter:image" content="https://lttlin.github.io/share/SprigFrames.png">
+<meta name="twitter:image:alt" content="SprigFrames · Pixel art editor and sprite sheet generator">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SprigFrames","alternateName":"PixelForge","url":"https://lttlin.github.io/SprigFrames/","description":"绘制六帧循环动画，导出透明精灵图和帧数据。让画笔和橡皮跨过边缘，在 3 × 3 拼接预览中检查接缝。用共享调色板逐帧编辑。","operatingSystem":"Any","browserRequirements":"JavaScript","applicationCategory":"DeveloperApplication","screenshot":"https://lttlin.github.io/share/SprigFrames.png","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"},"isAccessibleForFree":true,"license":"https://github.com/lttlin/SprigFrames/blob/main/LICENSE","sameAs":"https://github.com/lttlin/SprigFrames","featureList":"绘制六帧循环动画，导出透明精灵图和帧数据。","mainEntityOfPage":"https://lttlin.github.io/zh/tools/sprigframes/"}</script>
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+</head>
+<body class="guide">
+<a class="skip" href="#content">跳到主要内容</a>
+<div class="sky"><header class="wrap"><a class="brand" href="/zh/"><img width="35" height="35" src="/assets/mark.svg" alt="">lttlin</a>
+<nav aria-label="导航">
+<a href="/tools/sprigframes/" hreflang="en" lang="en"><svg class="ico icon-globe" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12A10 10 0 1 1 2 12a10 10 0 0 1 20 0ZM2 12h20M12 2q-9 10 0 20 9-10 0-20"/></svg>English</a>
+<a href="https://github.com/lttlin">GitHub <svg class="ico icon-external" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<button class="theme" hidden aria-label="切换晨昏场景" aria-pressed="false" title="切换晨昏场景"><svg class="ico icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"/></svg><svg class="ico icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg></button>
+</nav></header></div>
+<main id="content" class="wrap">
+<a class="back" href="/zh/#content"><svg class="ico icon-back" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg>全部项目</a>
+<div class="split"><section>
+<h1><img src="/assets/SprigFrames.svg" width="26" height="26" alt="">SprigFrames</h1>
+<h2>像素画编辑与精灵图集生成器</h2>
+<p>让画笔和橡皮跨过边缘，在 3 × 3 拼接预览中检查接缝。用共享调色板逐帧编辑。</p>
+<div class="go"><a href="/SprigFrames/">打开工具 <svg class="ico icon-external" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a><a href="https://github.com/lttlin/SprigFrames"><svg class="ico icon-code" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> GitHub</a></div></section>
+<a class="screen" href="/SprigFrames/"><img loading="eager" class="preview" src="/assets/SprigFrames.zh.png" alt="SprigFrames · 像素画编辑与精灵图集生成器"></a></div>
+<div class="reading"><section><h2>让宝箱打开再合上</h2><ol><li>选择宝箱，输入种子 1208，生成最初的六帧。</li><li>打开时间轴，试试往返循环。开启洋葱皮，在返回帧上调整高光。</li><li>导出精灵图得到 PNG 横条，再导出帧数据得到坐标和时间。</li></ol>
+<h3>试试四向镜像</h3>
+<p>添加空白帧，按 X 和 Y 开启左右镜像和上下镜像。在画布一角点一笔，另外三角会同步落笔。一次撤销能清除这四个落点。</p></section>
+<section><h2>可以编辑哪种 PNG 精灵图？</h2><p>支持 48 × 48 的单帧 PNG，或高度为 48 像素、最多 24 帧的无间隔横条。整张图片最多含 24 种不透明色和完全透明的像素。</p><p>保存 .pixelforge 工程可保留调色板顺序和播放速度。PNG 本身不含帧时长。</p></section></div>
+<aside><strong>继续探索</strong><a href="/zh/tools/mapdoctor/">MapDoctor <svg class="ico icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a href="/zh/tools/gameforge/">GameForge <svg class="ico icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></aside>
+</main>
+<footer class="wrap"><a class="brand" href="/zh/"><img width="35" height="35" src="/assets/mark.svg" alt="">lttlin</a><span>无需注册，浏览器里直接用</span><a href="https://github.com/lttlin/lttlin.github.io">网站源码 <svg class="ico icon-external" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></footer>
+</body></html>

@@ -20,7 +20,7 @@ for (const t of tools) {
     write('assets/'+t.id+'.svg', decodeURIComponent(icon[1]))
   }
 }
-const faces = appRoot+'MathPlayground/dist/'
+const faces = appRoot+'ProofKite/dist/'
 asset(faces+'Manrope-OFL.txt','Manrope-OFL.txt')
 const css = execFileSync('sh',['-c','printf %s '+faces+'assets/manrope-latin-wght*.woff2'],{encoding:'utf8'})
 asset(css,'manrope.woff2')
@@ -62,13 +62,13 @@ ${metadata(t,l)}
 <body class="${t?'guide':'home'}">
 <a class="skip" href="#content">${l?'跳到主要内容':'Skip to content'}</a>
 ${body}
-<footer class="wrap"><a class="brand" href="${pathFor(null,l)}">${brand}</a><span>${l?'开源项目 · 无需注册':'Open source · No account needed'}</span><a href="${git}/lttlin.github.io">${l?'网站源码':'Site source'} ${icon('external')}</a></footer>
+<footer class="wrap"><a class="brand" href="${pathFor(null,l)}">${brand}</a><span>${l?'无需注册，浏览器里直接用':'Runs in your browser · No sign-up'}</span><a href="${git}/lttlin.github.io">${l?'网站源码':'Site source'} ${icon('external')}</a></footer>
 </body></html>\n`
 }
 const logo = t => `<img src="/assets/${t.id}.svg" width="26" height="26" alt="">`
 const cover = (t,l,loading='eager') => `<img loading="${loading}" class="preview" src="/assets/${t.id}${l && t.zhImage ? '.zh' : ''}.png" alt="${escape(t.id+' · '+t.title[l])}">`
 function card(t,l,i){
-  const terms = [t.id, ...t.title, ...t.pitch, ...t.detail, ...t.example, ...t.followUp.title, ...t.followUp.body, t.topics]
+  const terms = [t.id, ...t.title, ...t.pitch, ...t.detail, ...t.example, ...t.followUp.title, ...t.followUp.body, t.topics, t.former || '']
   const index = terms.join(' ').normalize('NFKC').toLowerCase()
   return `<article data-group="${t.group}" data-search="${escape(index)}">
 <a class="screen" href="/${t.id}/" aria-label="${l?'打开':'Launch '}${t.id}">${cover(t,l,i<3?'eager':'lazy')}<span>${l?'打开工具':'Launch tool'} ${icon('external')}</span></a>
@@ -123,6 +123,14 @@ for(const l of [0,1]){
 }
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+entries.concat(tools.map(demo)).map(u=>'  <url><loc>'+u+'</loc></url>').join('\n')+'\n</urlset>\n')
 write('robots.txt','User-agent: *\nAllow: /\n\nSitemap: '+host+'/sitemap.xml\n')
-write('llms.txt','# Open Source · lttlin\n\n> Open-source projects that run in the browser. Use the guides below for examples and limits.\n\n## Guides\n\n'+tools.map(t=>`- [${t.id}](${url(t,0)}): ${t.title[0]}. [Run](${demo(t)}) · [中文](${url(t,1)}) · [Source](${git}/${t.id})`).join('\n')+'\n')
+write('llms.txt','# Side Projects · lttlin\n\n> Twenty projects that run in the browser. Use the guides below for examples and limits.\n\n## Guides\n\n'+tools.map(t=>`- [${t.id}](${url(t,0)}): ${t.title[0]}. [Run](${demo(t)}) · [中文](${url(t,1)}) · [Source](${git}/${t.id})`).join('\n')+'\n')
 write('.nojekyll','\n')
-write('404.html','<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Page not found · lttlin</title><link rel="stylesheet" href="/assets/site.css"><main class="wrap missing"><h1>404</h1><p>Page not found · 未找到页面</p><a href="/">Browse projects →</a>　<a href="/zh/">查看开源项目 →</a></main></html>')
+write('404.html','<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Page not found · lttlin</title><link rel="stylesheet" href="/assets/site.css"><main class="wrap missing"><h1>404</h1><p>Page not found · 未找到页面</p><a href="/">Browse projects →</a>　<a href="/zh/">查看作品 →</a></main></html>')
+
+// Keep direct links, shared presets and older bilingual guides working.
+for(const tool of tools.filter(t=>t.former)){
+  const old=tool.former
+  for(const [file,to] of [[old+'/', '/'+tool.id+'/'],['tools/'+old.toLowerCase()+'/',pathFor(tool,0)],['zh/tools/'+old.toLowerCase()+'/',pathFor(tool,1)]]){
+    write(file+'index.html','<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+old+' → '+tool.id+'</title><meta name="robots" content="noindex"><link rel="canonical" href="'+host+to+'"><script>location.replace("'+to+'"+location.search+location.hash)</script><noscript><meta http-equiv="refresh" content="0;url='+to+'"></noscript><a href="'+to+'">Continue to '+tool.id+'</a></html>')
+  }
+}

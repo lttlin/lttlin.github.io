@@ -1,20 +1,31 @@
-# Open Source · lttlin
+# Side Projects · lttlin
 
 [Open the collection](https://lttlin.github.io/) · [中文版](https://lttlin.github.io/zh/)
 
-Try open-source projects for games, motion, media, writing and math. Each runs in the browser with a built-in example.
+Twenty browser projects by lttlin. Start with a locked room, draw a mountain range or print a box that fits a sheet of paper.
 
 | Tool | Try it | Guide |
 | --- | --- | --- |
 | [MapDoctor](https://github.com/lttlin/MapDoctor) | [Tile map editor and solvability checker](https://lttlin.github.io/MapDoctor/) | [EN](https://lttlin.github.io/tools/mapdoctor/) · [中文](https://lttlin.github.io/zh/tools/mapdoctor/) |
 | [GameForge](https://github.com/lttlin/GameForge) | [Procedural low-poly 3D asset generator](https://lttlin.github.io/GameForge/) | [EN](https://lttlin.github.io/tools/gameforge/) · [中文](https://lttlin.github.io/zh/tools/gameforge/) |
-| [PixelForge](https://github.com/lttlin/PixelForge) | [Pixel art editor and sprite sheet generator](https://lttlin.github.io/PixelForge/) | [EN](https://lttlin.github.io/tools/pixelforge/) · [中文](https://lttlin.github.io/zh/tools/pixelforge/) |
-| [OpenMotion](https://github.com/lttlin/OpenMotion) | [Spring animation playground for React, Vue and HTML](https://lttlin.github.io/OpenMotion/) | [EN](https://lttlin.github.io/tools/openmotion/) · [中文](https://lttlin.github.io/zh/tools/openmotion/) |
+| [SprigFrames](https://github.com/lttlin/SprigFrames) | [Pixel art editor and sprite sheet generator](https://lttlin.github.io/SprigFrames/) | [EN](https://lttlin.github.io/tools/sprigframes/) · [中文](https://lttlin.github.io/zh/tools/sprigframes/) |
+| [BounceQuill](https://github.com/lttlin/BounceQuill) | [Spring animation playground for React, Vue and HTML](https://lttlin.github.io/BounceQuill/) | [EN](https://lttlin.github.io/tools/bouncequill/) · [中文](https://lttlin.github.io/zh/tools/bouncequill/) |
 | [LaunchStudio](https://github.com/lttlin/LaunchStudio) | [Screenshot to product video editor](https://lttlin.github.io/LaunchStudio/) | [EN](https://lttlin.github.io/tools/launchstudio/) · [中文](https://lttlin.github.io/zh/tools/launchstudio/) |
 | [MediaInspector](https://github.com/lttlin/MediaInspector) | [Local video frame, audio and metadata inspector](https://lttlin.github.io/MediaInspector/) | [EN](https://lttlin.github.io/tools/mediainspector/) · [中文](https://lttlin.github.io/zh/tools/mediainspector/) |
 | [AntiSlop](https://github.com/lttlin/AntiSlop) | [Chinese writing and redundancy checker](https://lttlin.github.io/AntiSlop/) | [EN](https://lttlin.github.io/tools/antislop/) · [中文](https://lttlin.github.io/zh/tools/antislop/) |
 | [Web2Context](https://github.com/lttlin/Web2Context) | [Saved HTML to Markdown converter](https://lttlin.github.io/Web2Context/) | [EN](https://lttlin.github.io/tools/web2context/) · [中文](https://lttlin.github.io/zh/tools/web2context/) |
-| [MathPlayground](https://github.com/lttlin/MathPlayground) | [Interactive geometry, matrices and calculus lab](https://lttlin.github.io/MathPlayground/) | [EN](https://lttlin.github.io/tools/mathplayground/) · [中文](https://lttlin.github.io/zh/tools/mathplayground/) |
+| [ProofKite](https://github.com/lttlin/ProofKite) | [Interactive geometry, matrices and calculus lab](https://lttlin.github.io/ProofKite/) | [EN](https://lttlin.github.io/tools/proofkite/) · [中文](https://lttlin.github.io/zh/tools/proofkite/) |
+| [RidgePostmark](https://github.com/lttlin/RidgePostmark) | [Seeded mountain postcards](https://lttlin.github.io/RidgePostmark/) | [EN](https://lttlin.github.io/tools/ridgepostmark/) · [中文](https://lttlin.github.io/zh/tools/ridgepostmark/) |
+| [SeamLattice](https://github.com/lttlin/SeamLattice) | [Tile seam inspector](https://lttlin.github.io/SeamLattice/) | [EN](https://lttlin.github.io/tools/seamlattice/) · [中文](https://lttlin.github.io/zh/tools/seamlattice/) |
+| [DitherHarbor](https://github.com/lttlin/DitherHarbor) | [Four-color dithering studio](https://lttlin.github.io/DitherHarbor/) | [EN](https://lttlin.github.io/tools/ditherharbor/) · [中文](https://lttlin.github.io/zh/tools/ditherharbor/) |
+| [IsoSprout](https://github.com/lttlin/IsoSprout) | [Isometric island builder](https://lttlin.github.io/IsoSprout/) | [EN](https://lttlin.github.io/tools/isosprout/) · [中文](https://lttlin.github.io/zh/tools/isosprout/) |
+| [PlotForks](https://github.com/lttlin/PlotForks) | [Branching story playtester](https://lttlin.github.io/PlotForks/) | [EN](https://lttlin.github.io/tools/plotforks/) · [中文](https://lttlin.github.io/zh/tools/plotforks/) |
+| [TwigCompare](https://github.com/lttlin/TwigCompare) | [JSON changes by path](https://lttlin.github.io/TwigCompare/) | [EN](https://lttlin.github.io/tools/twigcompare/) · [中文](https://lttlin.github.io/zh/tools/twigcompare/) |
+| [CueTrellis](https://github.com/lttlin/CueTrellis) | [Subtitle timing repair](https://lttlin.github.io/CueTrellis/) | [EN](https://lttlin.github.io/tools/cuetrellis/) · [中文](https://lttlin.github.io/zh/tools/cuetrellis/) |
+| [TypeMarina](https://github.com/lttlin/TypeMarina) | [Bilingual poster typesetter](https://lttlin.github.io/TypeMarina/) | [EN](https://lttlin.github.io/tools/typemarina/) · [中文](https://lttlin.github.io/zh/tools/typemarina/) |
+| [OrbitNib](https://github.com/lttlin/OrbitNib) | [Two-axis harmonograph](https://lttlin.github.io/OrbitNib/) | [EN](https://lttlin.github.io/tools/orbitnib/) · [中文](https://lttlin.github.io/zh/tools/orbitnib/) |
+| [HourWeave](https://github.com/lttlin/HourWeave) | [Meeting times across three cities](https://lttlin.github.io/HourWeave/) | [EN](https://lttlin.github.io/tools/hourweave/) · [中文](https://lttlin.github.io/zh/tools/hourweave/) |
+| [FoldCarton](https://github.com/lttlin/FoldCarton) | [Printable carton nets](https://lttlin.github.io/FoldCarton/) | [EN](https://lttlin.github.io/tools/foldcarton/) · [中文](https://lttlin.github.io/zh/tools/foldcarton/) |
 
 ## Publishing model
 
