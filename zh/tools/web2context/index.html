@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0d1225">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Web2Context — 中文网页正文提取与 HTML 转 Markdown</title>
-<meta name="description" content="从保存的网页提取中文正文，对照预览后复制 Markdown。粘贴 HTML 或打开已保存的网页，提取正文、作者和链接，过滤常见导航、广告和跟踪参数。">
+<meta name="description" content="从保存的网页提取中文正文，对照预览后复制 Markdown。保留标题、链接和表格，过滤常见导航与跟踪参数。把跨行、跨列的合并单元格展开为 Markdown 表格。">
 <link rel="canonical" href="https://lttlin.github.io/zh/tools/web2context/">
 <link rel="alternate" hreflang="en" href="https://lttlin.github.io/tools/web2context/">
 <link rel="alternate" hreflang="zh-Hans" href="https://lttlin.github.io/zh/tools/web2context/">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="lttlin">
 <meta property="og:title" content="Web2Context — 中文网页正文提取与 HTML 转 Markdown">
-<meta property="og:description" content="从保存的网页提取中文正文，对照预览后复制 Markdown。粘贴 HTML 或打开已保存的网页，提取正文、作者和链接，过滤常见导航、广告和跟踪参数。">
+<meta property="og:description" content="从保存的网页提取中文正文，对照预览后复制 Markdown。保留标题、链接和表格，过滤常见导航与跟踪参数。把跨行、跨列的合并单元格展开为 Markdown 表格。">
 <meta property="og:url" content="https://lttlin.github.io/zh/tools/web2context/">
 <meta property="og:image" content="https://lttlin.github.io/share/Web2Context.png">
 <meta property="og:image:width" content="1200">
@@ -23,10 +23,10 @@
 <meta property="og:image:alt" content="Web2Context · Saved HTML to Markdown converter">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Web2Context — 中文网页正文提取与 HTML 转 Markdown">
-<meta name="twitter:description" content="从保存的网页提取中文正文，对照预览后复制 Markdown。粘贴 HTML 或打开已保存的网页，提取正文、作者和链接，过滤常见导航、广告和跟踪参数。">
+<meta name="twitter:description" content="从保存的网页提取中文正文，对照预览后复制 Markdown。保留标题、链接和表格，过滤常见导航与跟踪参数。把跨行、跨列的合并单元格展开为 Markdown 表格。">
 <meta name="twitter:image" content="https://lttlin.github.io/share/Web2Context.png">
 <meta name="twitter:image:alt" content="Web2Context · Saved HTML to Markdown converter">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Web2Context","url":"https://lttlin.github.io/Web2Context/","description":"从保存的网页提取中文正文，对照预览后复制 Markdown。粘贴 HTML 或打开已保存的网页，提取正文、作者和链接，过滤常见导航、广告和跟踪参数。","operatingSystem":"Any","browserRequirements":"JavaScript","applicationCategory":"UtilitiesApplication","screenshot":"https://lttlin.github.io/share/Web2Context.png","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"},"isAccessibleForFree":true,"license":"https://github.com/lttlin/Web2Context/blob/main/LICENSE","sameAs":"https://github.com/lttlin/Web2Context","featureList":"从保存的网页提取中文正文，对照预览后复制 Markdown。","mainEntityOfPage":"https://lttlin.github.io/zh/tools/web2context/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Web2Context","url":"https://lttlin.github.io/Web2Context/","description":"从保存的网页提取中文正文，对照预览后复制 Markdown。保留标题、链接和表格，过滤常见导航与跟踪参数。把跨行、跨列的合并单元格展开为 Markdown 表格。","operatingSystem":"Any","browserRequirements":"JavaScript","applicationCategory":"UtilitiesApplication","screenshot":"https://lttlin.github.io/share/Web2Context.png","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"},"isAccessibleForFree":true,"license":"https://github.com/lttlin/Web2Context/blob/main/LICENSE","sameAs":"https://github.com/lttlin/Web2Context","featureList":"从保存的网页提取中文正文，对照预览后复制 Markdown。","mainEntityOfPage":"https://lttlin.github.io/zh/tools/web2context/"}</script>
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
@@ -45,7 +45,7 @@
 <div class="split"><section>
 <h1><img src="/assets/Web2Context.svg" width="26" height="26" alt="">Web2Context</h1>
 <h2>中文网页正文提取与 HTML 转 Markdown</h2>
-<p>粘贴 HTML 或打开已保存的网页，提取正文、作者和链接，过滤常见导航、广告和跟踪参数。</p>
+<p>保留标题、链接和表格，过滤常见导航与跟踪参数。把跨行、跨列的合并单元格展开为 Markdown 表格。</p>
 <div class="go"><a href="/Web2Context/">打开工具 <svg class="ico icon-external" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a><a href="https://github.com/lttlin/Web2Context"><svg class="ico icon-code" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> GitHub</a></div></section>
 <a class="screen" href="/Web2Context/"><img loading="eager" class="preview" src="/assets/Web2Context.png" alt="Web2Context · 中文网页正文提取与 HTML 转 Markdown"></a></div>
 <div class="reading"><section><h2>留下游记，去掉导航</h2><ol><li>载入新安江游记，对照源代码与提取后的正文。</li><li>在提取设置里关闭图片链接，切到 Markdown 对比输出。</li><li>检查保留下来的链接，下载 UTF-8 编码的 .md 文件。</li></ol></section>

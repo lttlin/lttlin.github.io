@@ -20,7 +20,7 @@ if(controls){
   const zh = document.documentElement.lang.startsWith('zh')
   let group = '0'
   function filter(){
-    const query = search.value.toLowerCase().trim().split(/\s+/)
+    const query = search.value.normalize('NFKC').toLowerCase().trim().split(/\s+/)
     let total = 0
     for (const item of items) {
       item.hidden = (group !== '0' && item.dataset.group !== group) || !query.every(word => item.dataset.search.includes(word))

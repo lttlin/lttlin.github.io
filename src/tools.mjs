@@ -5,7 +5,7 @@ export const tools = [
     topics: 'gamedev tilemap level-editor pathfinding',
     title: ['Tile map editor and solvability checker', '瓦片地图编辑与关卡可解性检测'],
     pitch: ['Find a key locked behind its own door, fix the level and replay the shortest path.', '找到被锁在门后的钥匙，修好关卡，回放最短路线。'],
-    detail: ['Paint a dungeon or import a JSON map. Check which tiles, doors and chests a player can reach with the keys they actually have.', '手绘地下城或导入 JSON 地图，检查玩家用手里的钥匙能走到哪些格子、穿过哪些门、拿到哪些宝箱。'],
+    detail: ["Preview a one-wall repair and verify the route through locked doors. Try collecting every chest before reaching the exit.", "预览只改一格内墙的修复方案，验证带钥匙的通关路线。还可以试试拿齐宝箱再到终点。"],
     example: ['Can you escape with every chest?', '能带着全部宝箱逃出去吗？'],
     steps: [
       ['Open Twin Key Gallery in the level menu. Replay the 56-step route to the exit.', '从关卡菜单打开第二个示例，回放走到出口的 56 步路线。'],
@@ -21,7 +21,7 @@ export const tools = [
     topics: 'gamedev low-poly procedural-generation gltf',
     title: ['Procedural low-poly 3D asset generator', '低多边形 3D 游戏素材生成器'],
     pitch: ['Shape a cabin, pine or boulder from a seed and export a GLB model.', '用种子生成小屋、松树或岩石，调整轮廓并导出 GLB 模型。'],
-    detail: ['Pick one of six procedural models and vary its proportions, colors and level of detail. Orbit around the mesh before downloading it for your game.', '选择六种程序化模型之一，改变比例、颜色和细节等级。旋转查看网格，再下载到游戏项目中。'],
+    detail: ["Tune six procedural models, save recipes and move your collection between browsers with a JSON backup.", "调节六种程序化模型，收藏配方，用 JSON 备份在不同浏览器间迁移。"],
     example: ['Grow a village from one cottage', '从一间小屋开始建村庄'],
     steps: [
       ['Enter “blue cottage 6 m detailed seed 42” and press Enter. Drag to inspect the roof.', '输入「蓝色小屋 6 米 精细 种子 42」，按回车，拖动模型查看屋顶。'],
@@ -37,7 +37,7 @@ export const tools = [
     topics: 'pixel-art sprite-sheet animation gamedev',
     title: ['Pixel art editor and sprite sheet generator', '像素画编辑与精灵图集生成器'],
     pitch: ['Paint a six-frame loop and export a transparent sprite sheet with frame data.', '绘制六帧循环动画，导出透明精灵图和帧数据。'],
-    detail: ['Start from a generated tree, chest, crystal or tile, or import a small PNG strip. Edit the pixels frame by frame with a shared 24-color palette.', '从生成的树、宝箱、水晶和地砖开始，也可以导入 PNG 横条，用 24 色共享调色板逐帧绘制。'],
+    detail: ["Wrap brush strokes across edges and preview repeating tiles in a 3 × 3 grid. Edit frames with a shared palette.", "让画笔和橡皮跨过边缘，在 3 × 3 拼接预览中检查接缝。用共享调色板逐帧编辑。"],
     example: ['Make a chest open and close', '让宝箱打开再合上'],
     steps: [
       ['Choose the chest preset and enter seed 1208. Generate the six starting frames.', '选择宝箱，输入种子 1208，生成最初的六帧。'],
@@ -53,7 +53,7 @@ export const tools = [
     topics: 'animation spring-physics react vue',
     title: ['Spring animation playground for React, Vue and HTML', 'React、Vue 和 HTML 弹簧动效调试台'],
     pitch: ['Tune a spring by feel, then take the interaction home as HTML, React or Vue.', '拖动试手感，调好弹簧参数后导出 HTML、React 或 Vue 组件。'],
-    detail: ['Try five interactive examples with a pointer or keyboard. Compare the response curve with the motion on screen as you tune speed, bounce and damping.', '用指针或键盘试用五种交互。调节速度、弹性和阻尼，对照响应曲线与屏幕上的实际运动。'],
+    detail: ["Try six interactive examples, including an expanding spring panel. Tune speed, bounce and damping with a live response curve.", "用键盘或指针试用六种交互，包括可展开的弹簧面板。调节速度、弹性和阻尼，实时对照响应曲线。"],
     example: ['Give a switch a softer landing', '让开关落得柔和一点'],
     steps: [
       ['Select Drag Switch. Drag past the midpoint and let go.', '选择拖动开关，拖过中点再松手。'],
@@ -69,7 +69,7 @@ export const tools = [
     topics: 'video-editor screenshots webcodecs product-demo',
     title: ['Screenshot to product video editor', '截图转产品演示视频'],
     pitch: ['Turn screenshots into a short product video with editable shots and transitions.', '把产品截图编排成短视频，逐镜头调整字幕和转场。'],
-    detail: ['Arrange up to eight screenshots, add a logo and choose a brand color. Edit the timeline and render a silent 7, 15 or 30 second video in the browser.', '排列最多八张截图，添加标志并选择品牌色。在时间轴编辑并渲染 7、15 或 30 秒的无声产品短片。'],
+    detail: ["Arrange captions and transitions, export a silent video and save any frame as a full-resolution PNG cover.", "编排字幕与转场，导出无声视频，还能选中任意一帧保存为原分辨率 PNG 封面。"],
     example: ['Cut a seven-second product tour', '剪一段七秒的产品介绍'],
     steps: [
       ['Play the built-in Orbit project. Choose seven seconds and set your aspect ratio.', '播放内置的 Orbit 示例，选七秒时长，设置画面比例。'],
@@ -85,7 +85,7 @@ export const tools = [
     topics: 'video metadata audio-analysis media-inspector',
     title: ['Local video frame, audio and metadata inspector', '本地视频逐帧、音频与元数据检查'],
     pitch: ['Step through a clip, inspect its tracks and save a contact sheet without uploading it.', '无需上传视频，逐帧检查画面和轨道，导出缩略图总览。'],
-    detail: ['Inspect codecs, embedded metadata and frame timing. Switch to audio for waveforms and spectra, or open an image to examine pixels and selected EXIF fields.', '查看编码、内嵌元数据和帧时间。打开音频检查波形与频谱，也可以放大图片检查像素和部分 EXIF 字段。'],
+    detail: ["Jump to a frame or timecode, inspect variable frame timing and see when seeking is approximate. Check audio and images locally.", "按帧号或时间码跳转，检查可变帧率。只能近似定位时会明确提示。还可在本地检查音频和图片。"],
     example: ['Find the frame where the birds cross the sun', '找到飞鸟掠过落日的那一帧'],
     steps: [
       ['Open the Ember Lake video sample and use the left and right arrows to step through the flock.', '打开 Ember Lake 视频示例，用左右方向键逐帧查看鸟群。'],
@@ -101,7 +101,7 @@ export const tools = [
     topics: 'chinese writing-tools proofreading markdown',
     title: ['Chinese writing and redundancy checker', '中文写作与冗余表达检查器'],
     pitch: ['Spot clichés and repeated phrases in Chinese prose, with reasons to keep or cut them.', '找出中文里的套话和重复表达，读懂提示，再决定删改还是保留。'],
-    detail: ['Read a Chinese draft alongside explainable suggestions for filler, repetition and vague phrasing. Keep deliberate repetition or edit the text directly.', '在中文稿件旁逐条查看空泛、重复和冗余表达的提示。每条建议都有理由，修辞需要的重复可以保留。'],
+    detail: ["Review each suggestion and export a JSON report with rule explanations and positions, leaving out the original draft.", "逐条查看检查结果，导出只含位置和规则说明的 JSON 校对报告，保留原稿隐私。"],
     example: ['When should repetition stay?', '什么时候应该留下重复？'],
     steps: [
       ['Open the sample about a neighborhood bookshop and select an underlined phrase.', '打开《街角的旧书店》，点一处带波浪线的短语。'],
@@ -117,7 +117,7 @@ export const tools = [
     topics: 'html-to-markdown markdown article-extraction chinese',
     title: ['Saved HTML to Markdown converter', '中文网页正文提取与 HTML 转 Markdown'],
     pitch: ['Extract a Chinese article from saved HTML and compare the Markdown with a preview.', '从保存的网页提取中文正文，对照预览后复制 Markdown。'],
-    detail: ['Paste HTML or open a saved page. Extract the article, byline and links while filtering common navigation, ads and tracking parameters.', '粘贴 HTML 或打开已保存的网页，提取正文、作者和链接，过滤常见导航、广告和跟踪参数。'],
+    detail: ["Keep headings, links and tables while removing common navigation and tracking parameters. Merged cells expand into a Markdown grid.", "保留标题、链接和表格，过滤常见导航与跟踪参数。把跨行、跨列的合并单元格展开为 Markdown 表格。"],
     example: ['Keep the story, leave the navigation', '留下游记，去掉导航'],
     steps: [
       ['Load the river travel journal and compare the original markup with the extracted article.', '载入新安江游记，对照源代码与提取后的正文。'],
@@ -133,7 +133,7 @@ export const tools = [
     topics: 'mathematics geometry calculus linear-algebra',
     title: ['Interactive geometry, matrices and calculus lab', '几何、矩阵与微积分交互实验室'],
     pitch: ['Drag a vertex, transform a square or watch a secant approach a tangent.', '拖动顶点、变换正方形，或观察割线如何逼近切线。'],
-    detail: ['Explore the Pythagorean theorem, matrix determinants and derivatives with live diagrams, step-by-step derivations and eleven practice questions.', '通过动态图形、分步推导和十一道练习题探索勾股定理、矩阵行列式与导数。'],
+    detail: ["Explore geometry, matrices and derivatives. Save a 2560 × 1440 PNG with the current parameters, theme and view.", "探索几何、矩阵和导数。按当前参数、主题和取景导出 2560 × 1440 的 PNG 图。"],
     example: ['Does an absolute value have a tangent at zero?', '绝对值函数在零点有切线吗？'],
     steps: [
       ['Open Calculus, choose y = |x| and set x to zero.', '打开微积分实验，选择 y = |x|，把 x 设成零。'],

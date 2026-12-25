@@ -67,7 +67,9 @@ ${body}
 const logo = t => `<img src="/assets/${t.id}.svg" width="26" height="26" alt="">`
 const cover = (t,l,loading='eager') => `<img loading="${loading}" class="preview" src="/assets/${t.id}.png" alt="${escape(t.id+' · '+t.title[l])}">`
 function card(t,l,i){
-  return `<article data-group="${t.group}" data-search="${escape([t.id,...t.title,...t.pitch,t.topics].join(' ').toLowerCase())}">
+  const terms = [t.id, ...t.title, ...t.pitch, ...t.detail, ...t.example, t.topics]
+  const index = terms.join(' ').normalize('NFKC').toLowerCase()
+  return `<article data-group="${t.group}" data-search="${escape(index)}">
 <a class="screen" href="/${t.id}/" aria-label="${l?'打开':'Launch '}${t.id}">${cover(t,l,i<3?'eager':'lazy')}<span>${l?'打开工具':'Launch tool'} ${icon('external')}</span></a>
 <h2><a href="/${t.id}/">${logo(t)}${t.id}${icon('external')}</a></h2>
 <p>${t.pitch[l]}</p>
@@ -101,7 +103,7 @@ function guide(t,l) {
 <div class="split"><section>
 <h1>${logo(t)}${t.id}</h1>
 <h2>${t.title[l]}</h2>
-<p>${t.detail[l]}</p>
+<p>${escape(t.detail[l])}</p>
 <div class="go"><a href="/${t.id}/">${l?'打开工具':'Launch tool'} ${icon('external')}</a><a href="${git}/${t.id}">${icon('code')} GitHub</a></div></section>
 <a class="screen" href="/${t.id}/">${cover(t,l)}</a></div>
 <div class="reading"><section><h2>${t.example[l]}</h2><ol>${t.steps.map(s=>'<li>'+escape(s[l])+'</li>').join('')}</ol></section>

@@ -1,7 +1,26 @@
 import { readFileSync, existsSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import {tools} from './tools.mjs'
-import {host} from './pages.mjs'
+import {host, escape, pathFor} from './pages.mjs'
+const locked = readFileSync('src/projects.lock','utf8').trim().split('\n')
+assert.equal(locked.length, tools.length)
+for (const t of tools) {
+  assert.ok(locked.some(line=>line.startsWith(t.id+' ') && /^[a-f0-9]{40}$/.test(line.slice(t.id.length+1))),t.id)
+}
+for(const lang of [0,1]){
+  const home=readFileSync('.'+pathFor(null,lang)+'index.html','utf8')
+  const cards=[...home.matchAll(/<article data-group="\d+" data-search="([^"]+)">/g)]
+  assert.equal(cards.length,tools.length)
+  for(const t of tools){
+    const entry=cards.find(card=>card[1].startsWith(t.id.toLowerCase()+' '))
+    assert.ok(entry,'Missing card for '+t.id)
+    for(const term of [...t.title,...t.detail,...t.example]){
+      assert.ok(entry[1].includes(escape(term.normalize('NFKC').toLowerCase())),'Stale search index for '+t.id)
+    }
+    const guide=readFileSync('.'+pathFor(t,lang)+'index.html','utf8')
+    assert.ok(guide.includes('<p>'+escape(t.detail[lang])+'</p>'),'Stale guide for '+t.id)
+  }
+}
 const pages=[...readFileSync('sitemap.xml','utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1])
 assert.equal(new Set(pages).size, 2+3*tools.length)
 const local = p => tools.some(t=>p==='/'+t.id+'/') ? 'output/publish'+p : '.'+p
