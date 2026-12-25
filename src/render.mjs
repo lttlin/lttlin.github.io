@@ -13,6 +13,7 @@ const appRoot = 'output/clean/'
 for (const t of tools) {
   const src = appRoot+t.id+'/'
   asset(src+'docs/'+t.image,t.id+'.png')
+  if (t.zhImage) asset(src+'docs/'+t.zhImage,t.id+'.zh.png')
   if (t.icon) asset(src+t.icon,t.id+'.svg')
   else {
     const icon = readFileSync(src+'index.html','utf8').match(/data:image\/svg\+xml,([^"]+)/)
@@ -65,14 +66,14 @@ ${body}
 </body></html>\n`
 }
 const logo = t => `<img src="/assets/${t.id}.svg" width="26" height="26" alt="">`
-const cover = (t,l,loading='eager') => `<img loading="${loading}" class="preview" src="/assets/${t.id}.png" alt="${escape(t.id+' · '+t.title[l])}">`
+const cover = (t,l,loading='eager') => `<img loading="${loading}" class="preview" src="/assets/${t.id}${l && t.zhImage ? '.zh' : ''}.png" alt="${escape(t.id+' · '+t.title[l])}">`
 function card(t,l,i){
-  const terms = [t.id, ...t.title, ...t.pitch, ...t.detail, ...t.example, t.topics]
+  const terms = [t.id, ...t.title, ...t.pitch, ...t.detail, ...t.example, ...t.followUp.title, ...t.followUp.body, t.topics]
   const index = terms.join(' ').normalize('NFKC').toLowerCase()
   return `<article data-group="${t.group}" data-search="${escape(index)}">
 <a class="screen" href="/${t.id}/" aria-label="${l?'打开':'Launch '}${t.id}">${cover(t,l,i<3?'eager':'lazy')}<span>${l?'打开工具':'Launch tool'} ${icon('external')}</span></a>
 <h2><a href="/${t.id}/">${logo(t)}${t.id}${icon('external')}</a></h2>
-<p>${t.pitch[l]}</p>
+<p>${escape(t.pitch[l])}</p>
 <div class="actions"><a href="${pathFor(t,l)}">${l?'示例与用法':'Quick guide'} ${icon('arrow')}</a><a href="${git}/${t.id}">${icon('code')}${l?'源码':'Source'}</a></div>
 </article>`
 }
@@ -106,8 +107,10 @@ function guide(t,l) {
 <p>${escape(t.detail[l])}</p>
 <div class="go"><a href="/${t.id}/">${l?'打开工具':'Launch tool'} ${icon('external')}</a><a href="${git}/${t.id}">${icon('code')} GitHub</a></div></section>
 <a class="screen" href="/${t.id}/">${cover(t,l)}</a></div>
-<div class="reading"><section><h2>${t.example[l]}</h2><ol>${t.steps.map(s=>'<li>'+escape(s[l])+'</li>').join('')}</ol></section>
-<section><h2>${t.question[l]}</h2><p>${t.answer[l]}</p><p>${t.note[l]}</p></section></div>
+<div class="reading"><section><h2>${escape(t.example[l])}</h2><ol>${t.steps.map(s=>'<li>'+escape(s[l])+'</li>').join('')}</ol>
+<h3>${escape(t.followUp.title[l])}</h3>
+<p>${escape(t.followUp.body[l])}</p></section>
+<section><h2>${escape(t.question[l])}</h2><p>${escape(t.answer[l])}</p><p>${escape(t.note[l])}</p></section></div>
 <aside><strong>${l?'继续探索':'More tools'}</strong>${next.map(a=>`<a href="${pathFor(a,l)}">${a.id} ${icon('arrow')}</a>`).join('')}</aside>
 </main>`)
 }

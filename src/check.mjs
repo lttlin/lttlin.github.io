@@ -19,10 +19,19 @@ for(const lang of [0,1]){
   for(const t of tools){
     const entry=cards.find(card=>card[1].startsWith(t.id.toLowerCase()+' '))
     assert.ok(entry,'Missing card for '+t.id)
-    for(const term of [...t.title,...t.detail,...t.example]){
+    for(const term of [...t.title,...t.detail,...t.example,...t.followUp.title,...t.followUp.body]){
       assert.ok(entry[1].includes(escape(term.normalize('NFKC').toLowerCase())),'Stale search index for '+t.id)
     }
     const guide=readFileSync('.'+pathFor(t,lang)+'index.html','utf8')
+    assert.ok(guide.includes('<h3>'+escape(t.followUp.title[lang])+'</h3>'), 'Missing second example for '+t.id)
+    assert.ok(guide.includes('<p>'+escape(t.followUp.body[lang])+'</p>'), 'Stale second example for '+t.id)
+    const image = '/assets/'+t.id+(lang && t.zhImage ? '.zh' : '')+'.png'
+    for (const page of [home,guide]) {
+      assert.ok(page.includes('class="preview" src="'+image+'"'), 'Missing localized preview '+image)
+    }
+    const asset = lang && t.zhImage ? t.zhImage : t.image
+    const source = 'output/clean/'+t.id+'/docs/'+asset
+    assert.ok(readFileSync('.'+image).equals(readFileSync(source)), 'Outdated preview '+image)
     assert.ok(guide.includes('<p>'+escape(t.detail[lang])+'</p>'),'Stale guide for '+t.id)
   }
 }

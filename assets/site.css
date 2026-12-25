@@ -80,6 +80,8 @@ footer .brand{font-size:21px}footer img{width:28px;height:28px}footer span{margi
 .go a:first-child:hover{background:var(--focus)}
 .reading{grid-template-columns:1fr 1fr;margin:58px auto 0;padding:45px 0;border-top:1px solid var(--line);align-items:start}
 .reading h2{margin-top:0}
+.reading h3{margin:1.4em 0 .4em;font-size:1.12em;line-height:1.4;letter-spacing:-.015em}
+.reading h3+p{margin-top:0}
 ol{padding-left:1.4em}li{padding-left:.3em;margin-bottom:.7em}li::marker{font-weight:800;color:var(--ink)}
 aside{gap:26px;flex-wrap:wrap;padding:24px 0;border-top:1px solid var(--line)}
 @media(max-width:1040px){
