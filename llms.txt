@@ -1,6 +1,6 @@
-# lttlin browser tools
+# Open Source · lttlin
 
-> Open-source tools that run in the browser. Use the guides below for examples and limits.
+> Open-source projects that run in the browser. Use the guides below for examples and limits.
 
 ## Guides
 

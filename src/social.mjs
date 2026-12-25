@@ -1,19 +1,22 @@
 // Render the cards at 1200 by 630 CSS pixels after the site build.
 import {tools} from './tools.mjs'
+import {escape, homepage, labels} from './pages.mjs'
 import {writeFileSync,mkdirSync} from 'node:fs'
 mkdirSync('output/cards',{recursive:true})
-for(const t of [...tools,null]){
-  const id = t?.id || 'lttlin'
+const entries = [...tools.map(tool => ({tool, lang: 0})), ...homepage.map((_, lang) => ({tool: null, lang}))]
+for(const {tool: t, lang} of entries){
+  const copy = homepage[lang]
+  const id = t?.id || copy.card
   const content = t ? `<div class="tag"><img src="/assets/${id}.svg">${id}</div>
   <h1>${t.title[0]}</h1>
   <div class="origin"><img src="/assets/mark.svg">lttlin.github.io</div>
   <img class="screen" src="/assets/${id}.png">` :
-  '<div class="brand"><img src="/assets/mark.svg">lttlin</div><h1>Browser tools<span>_</span></h1><p>Nine open-source tools. Nothing to install.</p>'
-  writeFileSync('output/cards/'+id+'.html',`<!doctype html><html><meta charset="utf-8"><link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  `<div class="brand"><img src="/assets/mark.svg">lttlin</div><h1>${escape(copy.heading)}<span>_</span></h1><p>${escape(copy.tagline)}</p>`
+  writeFileSync('output/cards/'+id+'.html',`<!doctype html><html lang="${labels[lang]}"><meta charset="utf-8"><link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <style>
   @font-face{font-family:M;src:url(/assets/manrope.woff2);font-weight:200 800}
   *{box-sizing:border-box}
-  body{margin:0;width:1200px;height:630px;background:#0e1226;color:#fff8e8;font-family:M,sans-serif;position:relative;overflow:hidden}
+  body{margin:0;width:1200px;height:630px;background:#0e1226;color:#fff8e8;font-family:M,"PingFang SC",sans-serif;position:relative;overflow:hidden}
   body:before{content:"";position:absolute;inset:auto 0 0;height:360px;background:url(/assets/dusk.svg) bottom center/cover;mask-image:linear-gradient(transparent,black 64%);opacity:.53;z-index:-1}
   .tag,.origin,.brand{display:flex;align-items:center;gap:16px;position:absolute;left:60px;font-size:37px;letter-spacing:-1.7px;font-weight:800}
   .tag,.brand{top:72px}.origin{bottom:70px;font-size:25px;letter-spacing:-.6px;gap:9px}.origin img{width:37px}

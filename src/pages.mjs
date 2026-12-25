@@ -6,14 +6,28 @@ export const url = (tool, lang) => host + pathFor(tool,lang)
 export const demo = t => host + '/' + t.id + '/'
 export const escape = text => text.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 export const labels = ['en', 'zh-Hans']
-export const groups = [['All tools','全部工具'],['Game dev','游戏开发'],['Motion & media','动效与媒体'],['Writing','写作'],['Math','数学']]
+export const homepage = [
+  {
+    heading: 'Open Source',
+    tagline: 'Try projects online. Explore the code.',
+    description: 'Explore open-source projects for game development, animation, media, writing and math. Try each one in your browser and browse the source on GitHub.',
+    card: 'lttlin'
+  },
+  {
+    heading: '开源项目',
+    tagline: '在线体验，查看源码。',
+    description: '探索游戏开发、动效、媒体、写作与数学领域的开源项目。在浏览器里直接体验，去 GitHub 查看源码。',
+    card: 'lttlin-zh'
+  }
+]
+export const groups = [['All projects','全部项目'],['Game dev','游戏开发'],['Motion & media','动效与媒体'],['Writing','写作'],['Math','数学']]
 export function metadata(t, lang, app = false) {
   const name = t ? t.id : 'lttlin'
-  const title = t ? name + ' — ' + t.title[lang] : ['lttlin — Open-source browser tools for developers and creators','lttlin 开源工具箱 · 游戏、动效、媒体、写作与数学'][lang]
-  const description = t ? t.pitch[lang] + (lang ? '' : ' ') + t.detail[lang] : ['Nine free, open-source tools that run in your browser. Test a dungeon, make game assets, tune spring animations or inspect video frames. No sign-up.','九款免费开源的浏览器工具。检查关卡、生成游戏素材、调节弹簧动效、逐帧查看视频，或试用中文写作和数学工具，无需注册。'][lang]
+  const title = t ? name + ' — ' + t.title[lang] : homepage[lang].heading + ' · lttlin'
+  const description = t ? t.pitch[lang] + (lang ? '' : ' ') + t.detail[lang] : homepage[lang].description
   const target = app ? demo(t) : url(t,lang)
-  const image = host + '/share/' + name + '.png'
-  const alt = t ? t.id + ' · ' + t.title[0] : 'lttlin · Browser tools'
+  const image = host + '/share/' + (t ? name : homepage[lang].card) + '.png'
+  const alt = t ? t.id + ' · ' + t.title[0] : title
   const data = t ? {
     '@type':'WebApplication', name, url:demo(t), description, operatingSystem:'Any',
     browserRequirements: t.id === 'GameForge' ? 'JavaScript, WebGL 2' : 'JavaScript',

@@ -1,8 +1,8 @@
-# lttlin · Browser tools
+# Open Source · lttlin
 
 [Open the collection](https://lttlin.github.io/) · [中文版](https://lttlin.github.io/zh/)
 
-Nine open-source tools for games, motion, media, writing and math. Each one runs in the browser with a built-in example.
+Try open-source projects for games, motion, media, writing and math. Each runs in the browser with a built-in example.
 
 | Tool | Try it | Guide |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ node src/check.mjs
 
 The build uses git archives of pinned commits and locked npm dependencies. Generated app files stay under ignored output directories. Run a local HTTP server at the repository root to preview the site. Preview each tool under /output/publish/Name/ locally. The site’s direct launch links use project paths on the live host.
 
-For artwork changes, capture the relevant /output/cards/Name.html at 1200 × 630 into share/Name.png once the local font and image have loaded. The generated site, guides and preview images are committed alongside their source.
+For artwork changes, capture the relevant /output/cards/Name.html at 1200 × 630 into share/Name.png once the local font and image have loaded. The homepage cards are named lttlin and lttlin-zh. Their headings and captions come from the same copy as the English and Chinese homepages in [pages.mjs](src/pages.mjs). Commit the generated site, guides and preview images alongside their source.
 
 After review, publish changed app builds individually using the command below, then commit and push the site updates. Use a GitHub no-reply identity for public commits.
 

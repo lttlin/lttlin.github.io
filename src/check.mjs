@@ -1,7 +1,7 @@
 import { readFileSync, existsSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import {tools} from './tools.mjs'
-import {host, escape, pathFor} from './pages.mjs'
+import {host, escape, homepage, pathFor} from './pages.mjs'
 const locked = readFileSync('src/projects.lock','utf8').trim().split('\n')
 assert.equal(locked.length, tools.length)
 for (const t of tools) {
@@ -9,6 +9,11 @@ for (const t of tools) {
 }
 for(const lang of [0,1]){
   const home=readFileSync('.'+pathFor(null,lang)+'index.html','utf8')
+  const copy = homepage[lang]
+  const intro = home.match(/<div class="wrap intro">([\s\S]*?)<\/div>/)?.[1]
+  assert.ok(intro?.includes('<h1>'+escape(copy.heading)+'<span'), 'Homepage heading')
+  assert.ok(intro.includes('<p>'+escape(copy.tagline)+'</p>'), 'Homepage tagline')
+  assert.ok(home.includes('property="og:image" content="'+host+'/share/'+copy.card+'.png"'))
   const cards=[...home.matchAll(/<article data-group="\d+" data-search="([^"]+)">/g)]
   assert.equal(cards.length,tools.length)
   for(const t of tools){

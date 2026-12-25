@@ -2,7 +2,7 @@ import { readFileSync,writeFileSync,copyFileSync,mkdirSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { tools } from './tools.mjs'
-import { host, git, pathFor, url, demo, escape, labels, groups, metadata } from './pages.mjs'
+import { host, git, pathFor, url, demo, escape, labels, groups, homepage, metadata } from './pages.mjs'
 
 function write(file, value) {
   mkdirSync(dirname(file),{recursive:true})
@@ -61,7 +61,7 @@ ${metadata(t,l)}
 <body class="${t?'guide':'home'}">
 <a class="skip" href="#content">${l?'跳到主要内容':'Skip to content'}</a>
 ${body}
-<footer class="wrap"><a class="brand" href="${pathFor(null,l)}">${brand}</a><span>${l?'开源工具 · 无需注册':'Open source · No account needed'}</span><a href="${git}/lttlin.github.io">${l?'网站源码':'Site source'} ${icon('external')}</a></footer>
+<footer class="wrap"><a class="brand" href="${pathFor(null,l)}">${brand}</a><span>${l?'开源项目 · 无需注册':'Open source · No account needed'}</span><a href="${git}/lttlin.github.io">${l?'网站源码':'Site source'} ${icon('external')}</a></footer>
 </body></html>\n`
 }
 const logo = t => `<img src="/assets/${t.id}.svg" width="26" height="26" alt="">`
@@ -77,12 +77,12 @@ function card(t,l,i){
 </article>`
 }
 function home(l) {
-  const placeholder = l?'搜索工具':'Find a tool'
+  const placeholder = l?'搜索项目':'Find a project'
   return shell(null,l,`<div class="sky">
 ${header(null,l)}
 <div class="wrap intro">
-<h1>${l?'开源工具箱':'Browser tools'}<span class="cursor" aria-hidden="true"></span></h1>
-<p>${l?'九款开源工具，打开就能用。':'Nine open-source tools. Nothing to install.'}</p>
+<h1>${escape(homepage[l].heading)}<span class="cursor" aria-hidden="true"></span></h1>
+<p>${escape(homepage[l].tagline)}</p>
 </div></div>
 <main class="wrap" id="content">
 <div class="controls" hidden>
@@ -91,7 +91,7 @@ ${header(null,l)}
 </div>
 <div class="sr" role="status"></div>
 <div class="gallery">${tools.map((t,i)=>card(t,l,i)).join('\n')}</div>
-<div class="empty" hidden><p>${l?'没有找到匹配的工具。':'No tools match this search.'}</p><button>${l?'查看全部工具':'Show all tools'}</button></div>
+<div class="empty" hidden><p>${l?'没有找到匹配的项目。':'No projects match this search.'}</p><button>${l?'查看全部项目':'Show all projects'}</button></div>
 <noscript><p>${l?'阅读用法无需 JavaScript，运行工具时请启用。':'Enable JavaScript to run the tools. Guides work without it.'}</p></noscript>
 </main>`)
 }
@@ -120,6 +120,6 @@ for(const l of [0,1]){
 }
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+entries.concat(tools.map(demo)).map(u=>'  <url><loc>'+u+'</loc></url>').join('\n')+'\n</urlset>\n')
 write('robots.txt','User-agent: *\nAllow: /\n\nSitemap: '+host+'/sitemap.xml\n')
-write('llms.txt','# lttlin browser tools\n\n> Open-source tools that run in the browser. Use the guides below for examples and limits.\n\n## Guides\n\n'+tools.map(t=>`- [${t.id}](${url(t,0)}): ${t.title[0]}. [Run](${demo(t)}) · [中文](${url(t,1)}) · [Source](${git}/${t.id})`).join('\n')+'\n')
+write('llms.txt','# Open Source · lttlin\n\n> Open-source projects that run in the browser. Use the guides below for examples and limits.\n\n## Guides\n\n'+tools.map(t=>`- [${t.id}](${url(t,0)}): ${t.title[0]}. [Run](${demo(t)}) · [中文](${url(t,1)}) · [Source](${git}/${t.id})`).join('\n')+'\n')
 write('.nojekyll','\n')
-write('404.html','<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Page not found · lttlin</title><link rel="stylesheet" href="/assets/site.css"><main class="wrap missing"><h1>404</h1><p>Page not found · 未找到页面</p><a href="/">Browse all tools →</a>　<a href="/zh/">返回工具箱 →</a></main></html>')
+write('404.html','<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Page not found · lttlin</title><link rel="stylesheet" href="/assets/site.css"><main class="wrap missing"><h1>404</h1><p>Page not found · 未找到页面</p><a href="/">Browse projects →</a>　<a href="/zh/">查看开源项目 →</a></main></html>')

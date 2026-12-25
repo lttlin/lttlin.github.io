@@ -27,7 +27,7 @@ if(controls){
       if (!item.hidden) total++
     }
     empty.hidden = total !== 0
-    status.textContent = zh ? '找到 '+total+' 款工具' : total + (total===1?' tool':' tools')
+    status.textContent = zh ? '找到 '+total+' 个项目' : total + (total===1?' project':' projects')
     for (const button of buttons) button.setAttribute('aria-pressed',String(group===button.dataset.filter))
   }
   buttons.forEach(button=>button.onclick=()=>{group=button.dataset.filter;filter()})
