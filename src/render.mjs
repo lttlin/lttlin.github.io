@@ -1,17 +1,20 @@
+import { tutorials } from './tutorials.mjs'
 import { readFileSync,writeFileSync,copyFileSync,mkdirSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { tools } from './tools.mjs'
-import { host, git, pathFor, url, demo, escape, labels, groups, homepage, metadata } from './pages.mjs'
+import { host, git, pathFor, url, demo, escape, labels, groups, views, homepage, metadata } from './pages.mjs'
 
 function write(file, value) {
   mkdirSync(dirname(file),{recursive:true})
   writeFileSync(file,value)
 }
 function asset(file,to) { copyFileSync(file, 'assets/'+to) }
+mkdirSync('licenses',{recursive:true})
 const appRoot = 'output/clean/'
 for (const t of tools) {
   const src = appRoot+t.id+'/'
+  copyFileSync(src+'LICENSE','licenses/'+t.id+'.txt')
   asset(src+'docs/'+t.image,t.id+'.png')
   if (t.zhImage) asset(src+'docs/'+t.zhImage,t.id+'.zh.png')
   if (t.icon) asset(src+t.icon,t.id+'.svg')
@@ -28,6 +31,7 @@ for(const [key,seed] of [['dusk','lttlin'],['dawn','lttLin']]){
   write('assets/'+key+'.svg',execFileSync(process.execPath,['src/landscape.mjs',seed]))
 }
 const paths = {
+  bookmark: 'M6 3.75h12v16.5l-6-3.85-6 3.85z',
   external:'M6 18 18 6M7 6h11v11', arrow:'M4 12h16m-6-6 6 6-6 6', back:'M20 12H4m6-6-6 6 6 6',
   search:'M20 20l-5-5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z',
   sun:'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z',
@@ -67,14 +71,18 @@ ${body}
 }
 const logo = t => `<img src="/assets/${t.id}.svg" width="26" height="26" alt="">`
 const cover = (t,l,loading='eager') => `<img loading="${loading}" class="preview" src="/assets/${t.id}${l && t.zhImage ? '.zh' : ''}.png" alt="${escape(t.id+' · '+t.title[l])}">`
+const bookmark = (t,l) => `<button type="button" data-save hidden aria-label="${l?'收藏 '+t.id:'Save '+t.id}" aria-pressed="false">${icon('bookmark')}</button>`
+const storageNotice = l => `<p class="storage-note" hidden role="status">${l?'浏览器无法保存收藏。收藏只在当前页面有效。':'Your browser could not save bookmarks. They will last until you leave this page.'}</p>
+<div class="sr" role="status" aria-atomic="true"></div>`
 function card(t,l,i){
-  const terms = [t.id, ...t.title, ...t.pitch, ...t.detail, ...t.example, ...t.followUp.title, ...t.followUp.body, t.topics, t.former || '']
+  const terms = [t.id, ...t.title, ...t.pitch, ...t.detail, ...t.example, ...t.followUp.title, ...t.followUp.body, ...tutorials[t.id].title, ...tutorials[t.id].body, t.topics, t.former || '']
   const index = terms.join(' ').normalize('NFKC').toLowerCase()
-  return `<article data-group="${t.group}" data-search="${escape(index)}">
-<a class="screen" href="/${t.id}/" aria-label="${l?'打开':'Launch '}${t.id}">${cover(t,l,i<3?'eager':'lazy')}<span>${l?'打开工具':'Launch tool'} ${icon('external')}</span></a>
+  return `<article data-group="${t.group}" data-search="${escape(index)}" data-project="${t.id}">
+<a class="screen" href="/${t.id}/" aria-label="${l?'打开':'Launch '}${t.id}">${cover(t,l,i<3?'eager':'lazy')}<span>${l?'打开项目':'Open project'} ${icon('external')}</span></a>
 <h2><a href="/${t.id}/">${logo(t)}${t.id}${icon('external')}</a></h2>
 <p>${escape(t.pitch[l])}</p>
-<div class="actions"><a href="${pathFor(t,l)}">${l?'示例与用法':'Quick guide'} ${icon('arrow')}</a><a href="${git}/${t.id}">${icon('code')}${l?'源码':'Source'}</a></div>
+<div class="actions"><a data-guide href="${pathFor(t,l)}">${l?'示例与用法':'Quick guide'} ${icon('arrow')}</a><a href="${git}/${t.id}">${icon('code')}${l?'源码':'Source'}</a>
+${bookmark(t,l)}</div>
 </article>`
 }
 function home(l) {
@@ -87,31 +95,37 @@ ${header(null,l)}
 </div></div>
 <main class="wrap" id="content">
 <div class="controls" hidden>
-<div class="groups" role="group" aria-label="${l?'按类别筛选':'Filter by category'}">${groups.map((g,i)=>`<button data-filter="${i}" aria-pressed="${!i}">${g[l]}</button>`).join('')}</div>
-<label class="search">${icon('search')}<input type="search" aria-label="${placeholder}" placeholder="${placeholder}" autocomplete="off"><kbd>/</kbd></label>
-</div>
-<div class="sr" role="status"></div>
+<div class="groups" role="group" aria-label="${l?'按类别筛选':'Filter by category'}">${groups.map((g,i)=>`<button data-filter="${i}" data-view="${views[i]}" aria-pressed="${!i}">${g[l]}</button>`).join('')}</div>
+<div class="find">
+<label class="search">${icon('search')}<input type="search" aria-label="${placeholder}" placeholder="${placeholder}" autocomplete="off" aria-keyshortcuts="/" spellcheck="false"><kbd>/</kbd></label>
+<button type="button" class="saved" data-filter="saved" data-view="saved" aria-pressed="false">${icon('bookmark')}${l?'已收藏':'Saved'}</button>
+</div></div>
+${storageNotice(l)}
 <div class="gallery">${tools.map((t,i)=>card(t,l,i)).join('\n')}</div>
 <div class="empty" hidden><p>${l?'没有找到匹配的项目。':'No projects match this search.'}</p><button>${l?'查看全部项目':'Show all projects'}</button></div>
-<noscript><p>${l?'阅读用法无需 JavaScript，运行工具时请启用。':'Enable JavaScript to run the tools. Guides work without it.'}</p></noscript>
+<noscript><p>${l?'阅读用法无需 JavaScript，体验项目时请启用。':'Enable JavaScript to run the projects. Guides work without it.'}</p></noscript>
 </main>`)
 }
 function guide(t,l) {
+  const example = tutorials[t.id]
   const next = tools.filter(x=>x!==t && x.group===t.group).concat(tools.filter(x=>x!==t && x.group!==t.group)).slice(0,2)
   return shell(t,l,`<div class="sky">${header(t,l)}</div>
-<main id="content" class="wrap">
-<a class="back" href="${pathFor(null,l)}#content">${icon('back')}${groups[0][l]}</a>
+<main id="content" class="wrap" data-names="${tools.map(a=>a.id).join(' ')}">
+<a class="back" data-view="${views[t.group]}" data-group-label="${escape(groups[t.group][l])}" href="${pathFor(null,l)}#content">${icon('back')}<span>${groups[0][l]}</span></a>
 <div class="split"><section>
 <h1>${logo(t)}${t.id}</h1>
 <h2>${t.title[l]}</h2>
 <p>${escape(t.detail[l])}</p>
-<div class="go"><a href="/${t.id}/">${l?'打开工具':'Launch tool'} ${icon('external')}</a><a href="${git}/${t.id}">${icon('code')} GitHub</a></div></section>
+<div class="go" data-project="${t.id}"><a href="/${t.id}/">${l?'打开项目':'Open project'} ${icon('external')}</a><a href="${git}/${t.id}">${icon('code')} GitHub</a>${bookmark(t,l)}</div>
+${storageNotice(l)}</section>
 <a class="screen" href="/${t.id}/">${cover(t,l)}</a></div>
 <div class="reading"><section><h2>${escape(t.example[l])}</h2><ol>${t.steps.map(s=>'<li>'+escape(s[l])+'</li>').join('')}</ol>
 <h3>${escape(t.followUp.title[l])}</h3>
 <p>${escape(t.followUp.body[l])}</p></section>
-<section><h2>${escape(t.question[l])}</h2><p>${escape(t.answer[l])}</p><p>${escape(t.note[l])}</p></section></div>
-<aside><strong>${l?'继续探索':'More tools'}</strong>${next.map(a=>`<a href="${pathFor(a,l)}">${a.id} ${icon('arrow')}</a>`).join('')}</aside>
+<section><h2>${escape(example.title[l])}</h2>
+<p>${escape(example.body[l])}</p>
+<h3>${escape(t.question[l])}</h3><p>${escape(t.answer[l])}</p><p>${escape(t.note[l])}</p></section></div>
+<aside><strong>${l?'继续探索':'More projects'}</strong>${next.map(a=>`<a href="${pathFor(a,l)}">${a.id} ${icon('arrow')}</a>`).join('')}</aside>
 </main>`)
 }
 const entries=[]
@@ -123,7 +137,7 @@ for(const l of [0,1]){
 }
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+entries.concat(tools.map(demo)).map(u=>'  <url><loc>'+u+'</loc></url>').join('\n')+'\n</urlset>\n')
 write('robots.txt','User-agent: *\nAllow: /\n\nSitemap: '+host+'/sitemap.xml\n')
-write('llms.txt','# Side Projects · lttlin\n\n> Twenty projects that run in the browser. Use the guides below for examples and limits.\n\n## Guides\n\n'+tools.map(t=>`- [${t.id}](${url(t,0)}): ${t.title[0]}. [Run](${demo(t)}) · [中文](${url(t,1)}) · [Source](${git}/${t.id})`).join('\n')+'\n')
+write('llms.txt','# Side Projects · lttlin\n\n> Open-source projects that run in the browser. Use the guides below for examples and limits.\n\n## Guides\n\n'+tools.map(t=>`- [${t.id}](${url(t,0)}): ${t.title[0]}. [Run](${demo(t)}) · [中文](${url(t,1)}) · [Source](${git}/${t.id})`).join('\n')+'\n')
 write('.nojekyll','\n')
 write('404.html','<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Page not found · lttlin</title><link rel="stylesheet" href="/assets/site.css"><main class="wrap missing"><h1>404</h1><p>Page not found · 未找到页面</p><a href="/">Browse projects →</a>　<a href="/zh/">查看作品 →</a></main></html>')
 

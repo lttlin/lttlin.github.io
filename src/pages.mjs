@@ -9,17 +9,18 @@ export const labels = ['en', 'zh-Hans']
 export const homepage = [
   {
     heading: 'Side Projects',
-    tagline: '20 browser tools, from pixels to paper.',
-    description: 'Try 20 browser tools by lttlin. Trace a dungeon, animate a tree, proofread Chinese prose or fold a carton. Each includes a working example and code on GitHub.',
+    tagline: 'From pixels to paper, all in your browser.',
+    description: 'Explore open-source projects by lttlin. Trace a dungeon, animate a tree, proofread Chinese prose or fold a carton. Try each example and view the source on GitHub.',
     card: 'lttlin'
   },
   {
     heading: '个人作品',
-    tagline: '从像素到纸盒，20 个小工具，打开就能玩。',
-    description: 'lttlin 的 20 个浏览器工具。从测试地牢、画像素动画到校对中文和设计纸盒，每个作品都有示例、使用指南和代码。',
+    tagline: '从像素到纸盒，打开浏览器就能玩。',
+    description: '探索 lttlin 的开源作品。测试地牢、画像素动画、校对中文或设计纸盒，在线体验示例，查看指南与源码。',
     card: 'lttlin-zh'
   }
 ]
+export const views = ['all', 'games', 'motion', 'writing', 'math', 'art', 'data']
 export const groups = [['All projects','全部项目'],['Game dev','游戏开发'],['Motion & media','动效与媒体'],['Writing','写作'],['Math','数学'],['Art & print','绘画与印刷'],['Data & time','数据与时间']]
 export function metadata(t, lang, app = false) {
   const name = t ? t.id : 'lttlin'

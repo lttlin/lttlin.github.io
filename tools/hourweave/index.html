@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0d1225">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>HourWeave — Meeting times across three cities</title>
-<meta name="description" content="Find an hour that fits three workdays, even when one city has already crossed midnight. Read three local clocks against one UTC day. Export the selected hour as a calendar event.">
+<meta name="description" content="Find a meeting time that fits three workdays, even across midnight. Choose 30, 60 or 90 minutes and compare three local clocks on a UTC timeline. Save a shared slot as a calendar event.">
 <link rel="canonical" href="https://lttlin.github.io/tools/hourweave/">
 <link rel="alternate" hreflang="en" href="https://lttlin.github.io/tools/hourweave/">
 <link rel="alternate" hreflang="zh-Hans" href="https://lttlin.github.io/zh/tools/hourweave/">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="lttlin">
 <meta property="og:title" content="HourWeave — Meeting times across three cities">
-<meta property="og:description" content="Find an hour that fits three workdays, even when one city has already crossed midnight. Read three local clocks against one UTC day. Export the selected hour as a calendar event.">
+<meta property="og:description" content="Find a meeting time that fits three workdays, even across midnight. Choose 30, 60 or 90 minutes and compare three local clocks on a UTC timeline. Save a shared slot as a calendar event.">
 <meta property="og:url" content="https://lttlin.github.io/tools/hourweave/">
 <meta property="og:image" content="https://lttlin.github.io/share/HourWeave.png">
 <meta property="og:image:width" content="1200">
@@ -23,10 +23,10 @@
 <meta property="og:image:alt" content="HourWeave · Meeting times across three cities">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="HourWeave — Meeting times across three cities">
-<meta name="twitter:description" content="Find an hour that fits three workdays, even when one city has already crossed midnight. Read three local clocks against one UTC day. Export the selected hour as a calendar event.">
+<meta name="twitter:description" content="Find a meeting time that fits three workdays, even across midnight. Choose 30, 60 or 90 minutes and compare three local clocks on a UTC timeline. Save a shared slot as a calendar event.">
 <meta name="twitter:image" content="https://lttlin.github.io/share/HourWeave.png">
 <meta name="twitter:image:alt" content="HourWeave · Meeting times across three cities">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"HourWeave","url":"https://lttlin.github.io/HourWeave/","description":"Find an hour that fits three workdays, even when one city has already crossed midnight. Read three local clocks against one UTC day. Export the selected hour as a calendar event.","operatingSystem":"Any","browserRequirements":"JavaScript","applicationCategory":"UtilitiesApplication","screenshot":"https://lttlin.github.io/share/HourWeave.png","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"},"isAccessibleForFree":true,"license":"https://github.com/lttlin/HourWeave/blob/main/LICENSE","sameAs":"https://github.com/lttlin/HourWeave","featureList":"Find an hour that fits three workdays, even when one city has already crossed midnight.","mainEntityOfPage":"https://lttlin.github.io/tools/hourweave/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"HourWeave","url":"https://lttlin.github.io/HourWeave/","description":"Find a meeting time that fits three workdays, even across midnight. Choose 30, 60 or 90 minutes and compare three local clocks on a UTC timeline. Save a shared slot as a calendar event.","operatingSystem":"Any","browserRequirements":"JavaScript","applicationCategory":"UtilitiesApplication","screenshot":"https://lttlin.github.io/share/HourWeave.png","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"},"isAccessibleForFree":true,"license":"https://github.com/lttlin/HourWeave/blob/main/LICENSE","sameAs":"https://github.com/lttlin/HourWeave","featureList":"Find a meeting time that fits three workdays, even across midnight.","mainEntityOfPage":"https://lttlin.github.io/tools/hourweave/"}</script>
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
@@ -40,19 +40,23 @@
 <a href="https://github.com/lttlin">GitHub <svg class="ico icon-external" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
 <button class="theme" hidden aria-label="Toggle dawn landscape" aria-pressed="false" title="Toggle dawn landscape"><svg class="ico icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"/></svg><svg class="ico icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg></button>
 </nav></header></div>
-<main id="content" class="wrap">
-<a class="back" href="/#content"><svg class="ico icon-back" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg>All projects</a>
+<main id="content" class="wrap" data-names="MapDoctor GameForge SprigFrames BounceQuill LaunchStudio MediaInspector AntiSlop Web2Context ProofKite RidgePostmark SeamLattice DitherHarbor IsoSprout PlotForks TwigCompare CueTrellis TypeMarina OrbitNib HourWeave FoldCarton">
+<a class="back" data-view="data" data-group-label="Data &amp; time" href="/#content"><svg class="ico icon-back" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg><span>All projects</span></a>
 <div class="split"><section>
 <h1><img src="/assets/HourWeave.svg" width="26" height="26" alt="">HourWeave</h1>
 <h2>Meeting times across three cities</h2>
-<p>Read three local clocks against one UTC day. Export the selected hour as a calendar event.</p>
-<div class="go"><a href="/HourWeave/">Launch tool <svg class="ico icon-external" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a><a href="https://github.com/lttlin/HourWeave"><svg class="ico icon-code" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> GitHub</a></div></section>
+<p>Choose 30, 60 or 90 minutes and compare three local clocks on a UTC timeline. Save a shared slot as a calendar event.</p>
+<div class="go" data-project="HourWeave"><a href="/HourWeave/">Open project <svg class="ico icon-external" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a><a href="https://github.com/lttlin/HourWeave"><svg class="ico icon-code" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> GitHub</a><button type="button" data-save hidden aria-label="Save HourWeave" aria-pressed="false"><svg class="ico icon-bookmark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.75h12v16.5l-6-3.85-6 3.85z"/></svg></button></div>
+<p class="storage-note" hidden role="status">Your browser could not save bookmarks. They will last until you leave this page.</p>
+<div class="sr" role="status" aria-atomic="true"></div></section>
 <a class="screen" href="/HourWeave/"><img loading="eager" class="preview" src="/assets/HourWeave.png" alt="HourWeave · Meeting times across three cities"></a></div>
 <div class="reading"><section><h2>Check the clocks in March</h2><ol><li>Keep New York, London and Berlin selected.</li><li>Compare March 1 with March 16, 2026 at 14:00 UTC.</li><li>Read the New York time. The two sides of the Atlantic change clocks on different dates.</li></ol>
 <h3>Compare a half-hour zone</h3>
-<p>Select Mumbai. The clock beside the strip includes minutes even though columns start on UTC hours.</p></section>
-<section><h2>Does saving send invitations?</h2><p>It downloads a one-hour ICS file without attendees. Nothing is sent.</p><p>The window checks working hours only. It does not read calendars, holidays or weekends.</p></section></div>
-<aside><strong>More tools</strong><a href="/tools/twigcompare/">TwigCompare <svg class="ico icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a href="/tools/mapdoctor/">MapDoctor <svg class="ico icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></aside>
+<p>Select Mumbai and try 14:00 UTC. Its local clock reads 19:30. Move one column to the right to see 20:00.</p></section>
+<section><h2>Check a meeting across midnight</h2>
+<p>Select Mumbai and set work hours to 00:00–24:00. Choose 18:00 UTC for 90 minutes. In Mumbai the meeting starts at 23:30 and ends at 01:00 the next day. Check both dates before saving the ICS.</p>
+<h3>Does saving send invitations?</h3><p>It downloads an ICS file for the selected duration. The event has no attendees and sends no invitations.</p><p>The window checks working hours only. It does not read calendars, holidays or weekends.</p></section></div>
+<aside><strong>More projects</strong><a href="/tools/twigcompare/">TwigCompare <svg class="ico icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a href="/tools/mapdoctor/">MapDoctor <svg class="ico icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></aside>
 </main>
 <footer class="wrap"><a class="brand" href="/"><img width="35" height="35" src="/assets/mark.svg" alt="">lttlin</a><span>Runs in your browser · No sign-up</span><a href="https://github.com/lttlin/lttlin.github.io">Site source <svg class="ico icon-external" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></footer>
 </body></html>

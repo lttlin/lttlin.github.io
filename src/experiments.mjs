@@ -42,8 +42,8 @@ export const experiments = [
         "做一组三联画"
       ],
       "body": [
-        "Keep the text and ridge count fixed. Save one card under each of the three lights.",
-        "保持文字和层数不变，分别保存三种光线下的明信片。"
+        "Choose Save triptych PNG. All three lights share the same ridges in a 5400 × 1125 image.",
+        "点「保存三联画 PNG」，在同一张 5400 × 1125 的图里对比同一片山峦在三种光线下的样子。"
       ]
     },
     "question": [
@@ -55,8 +55,8 @@ export const experiments = [
       "文字决定绘图的初始参数，不读取地理位置。"
     ],
     "note": [
-      "The pin lasts until you leave the page. Save both images to keep them.",
-      "对照图只保留到关闭页面。想留下两张图，请分别保存。"
+      "Reloading clears the reference. Save each version as a PNG to keep both.",
+      "刷新页面就会清除对照卡。想留下两张图，请分别保存 PNG。"
     ]
   },
   {
@@ -235,8 +235,8 @@ export const experiments = [
       "SVG 的每个面都可以在矢量软件中编辑，不能作为地形工程重新导入。"
     ],
     "note": [
-      "Undo keeps 150 changes in this tab. Export before reloading.",
-      "本页能撤回最近 150 次操作。刷新前先导出。"
+      "Undo keeps 150 changes in this tab. Save the JSON project before reloading.",
+      "本页能撤回最近 150 次操作。刷新前请先保存 JSON 工程。"
     ]
   },
   {
@@ -268,12 +268,12 @@ export const experiments = [
         "在示例里找「隐秘海湾」，没有任何选项指向它。"
       ],
       [
-        "Append a comma and Secret cove to the Deck line.",
-        "在「甲板」那一行末尾加上「，隐秘海湾」。"
+        "Select the warning to find the isolated scene in the editor.",
+        "点「故事检查」里的警告，在编辑器中定位这个孤立场景。"
       ],
       [
-        "Choose Board, Deck and Secret cove. The warning disappears.",
-        "依次选「上船」「甲板」「隐秘海湾」，警告消失。"
+        "Click Deck on the map. The editor selects the line where you can add a choice.",
+        "点地图上的「甲板」，编辑器会选中可以添加新选项的那一行。"
       ]
     ],
     "followUp": {
@@ -315,8 +315,8 @@ export const experiments = [
       "货物重量从数字变成了字符串，哪一处出了问题？"
     ],
     "detail": [
-      "Compare two JSON responses by path. Filter additions, removals and changed values down to just the type changes.",
-      "对照两份 JSON，按字段路径检索，或只查看类型发生变化的地方。"
+      "Compare two JSON responses by path or match array items by a unique field. Find changes in values, types and positions.",
+      "按路径对照两份 JSON，或按唯一字段匹配数组元素，找出值、类型和位置的变化。"
     ],
     "example": [
       "Why did the total stop adding up?",
@@ -332,8 +332,8 @@ export const experiments = [
         "勾选仅类型变化，重量从 720 变成了 \"720\"。"
       ],
       [
-        "Save the report to isolate this one change.",
-        "导出报告，只留下这一处变化。"
+        "Check the path /cargo/weight. Clear the filter to see all five changes again.",
+        "核对路径 /cargo/weight。取消筛选后重新查看五处变化。"
       ]
     ],
     "followUp": {
@@ -351,8 +351,8 @@ export const experiments = [
       "键的顺序会影响结果吗？"
     ],
     "answer": [
-      "Object key order is ignored. Array positions are compared by index, so inserting an item can shift later rows.",
-      "对象键的顺序不影响结果，数组按下标对比。中间插入一项可能引起多行变化。"
+      "Object key order is ignored. Arrays use positions by default. Enter a field with a unique ID to track items when they move.",
+      "对象键的顺序不影响结果。数组默认按下标比较，填入唯一标识字段可以跟踪移动过的元素。"
     ],
     "note": [
       "Uses JavaScript numbers. Keep long IDs in strings. Reports contain actual values, so review them before sharing.",
@@ -435,8 +435,8 @@ export const experiments = [
       "换个断行位置，看看整张海报的重心怎么变。"
     ],
     "detail": [
-      "Fit a headline into a 4:5 print with three ink combinations and an optional grid.",
-      "在 4:5 的画面里排中英标题，试三组纸色和一张辅助网格。"
+      "Fit a bilingual headline to a 4:5 poster, a square cover or a tall 9:16 layout. Try three ink combinations and compare alignments.",
+      "给中英标题排版，试试 4∶5 海报、方形封面和 9∶16 竖版，切换三组配色和不同的对齐方式。"
     ],
     "example": [
       "Two ways to set a tide",
@@ -475,8 +475,8 @@ export const experiments = [
       "最长行和整组文字的总高度会限制实际字号。所有行共用同一字号。"
     ],
     "note": [
-      "The grid stays out of the 1800 × 2250 PNG. Fonts depend on the device.",
-      "1800 × 2250 的 PNG 不含辅助线。字体取决于当前设备。"
+      "All three PNG formats are 1800 pixels wide. The grid stays in the preview. Fonts depend on the device.",
+      "三种 PNG 都宽 1800 像素，辅助网格只在预览中显示。字体取决于当前设备。"
     ]
   },
   {
@@ -551,12 +551,12 @@ export const experiments = [
       "三城会议时间对照"
     ],
     "pitch": [
-      "Find an hour that fits three workdays, even when one city has already crossed midnight.",
+      "Find a meeting time that fits three workdays, even across midnight.",
       "三地日期可能不同，排一场都在上班时间内的会议。"
     ],
     "detail": [
-      "Read three local clocks against one UTC day. Export the selected hour as a calendar event.",
-      "沿着同一条 UTC 时间轴对照三座城市，选好一小时，导出日历事件。"
+      "Choose 30, 60 or 90 minutes and compare three local clocks on a UTC timeline. Save a shared slot as a calendar event.",
+      "选择 30、60 或 90 分钟，沿 UTC 时间轴对照三座城市，把共同可用的时段导出为日历事件。"
     ],
     "example": [
       "Check the clocks in March",
@@ -582,8 +582,8 @@ export const experiments = [
         "对照半小时时区"
       ],
       "body": [
-        "Select Mumbai. The clock beside the strip includes minutes even though columns start on UTC hours.",
-        "选择孟买。列按 UTC 整点排列，右侧时钟会显示当地分钟数。"
+        "Select Mumbai and try 14:00 UTC. Its local clock reads 19:30. Move one column to the right to see 20:00.",
+        "选择孟买，试试 UTC 14:00。当地时钟显示 19:30，向右移一列就到 20:00。"
       ]
     },
     "question": [
@@ -591,8 +591,8 @@ export const experiments = [
       "保存会发邀请吗？"
     ],
     "answer": [
-      "It downloads a one-hour ICS file without attendees. Nothing is sent.",
-      "只下载一小时的 ICS 文件，不带参会人，不发送邀请。"
+      "It downloads an ICS file for the selected duration. The event has no attendees and sends no invitations.",
+      "按所选时长下载 ICS 文件。事件不包含参会人，也不会发送邀请。"
     ],
     "note": [
       "The window checks working hours only. It does not read calendars, holidays or weekends.",
@@ -628,8 +628,8 @@ export const experiments = [
         "选 A4，宽 64、深 38、高 65 毫米。"
       ],
       [
-        "Check the 216 × 161 mm net and save the SVG.",
-        "确认展开尺寸为 216 × 161 毫米，再保存 SVG。"
+        "Choose Landscape. Check the 216 × 161 mm net and save the SVG.",
+        "选择横向，确认展开尺寸为 216 × 161 毫米，再保存 SVG。"
       ],
       [
         "Print at actual size. Check the 20 mm line with a ruler before cutting.",

@@ -1,11 +1,29 @@
+import { tutorials } from './tutorials.mjs'
 import { readFileSync, existsSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import {tools} from './tools.mjs'
-import {host, escape, homepage, pathFor} from './pages.mjs'
+import {host, escape, homepage, pathFor, groups, views} from './pages.mjs'
 const locked = readFileSync('src/projects.lock','utf8').trim().split('\n')
 assert.equal(locked.length, tools.length)
+const revisions = new Map(locked.map(line => line.split(' ')))
+assert.equal(revisions.size, tools.length)
+assert.equal(new Set(tools.map(t => t.id)).size, tools.length)
+assert.deepEqual(Object.keys(tutorials).sort(), tools.map(t => t.id).sort())
+assert.equal(new Set(views).size, groups.length)
+assert.ok(!views.includes('saved'))
+for (const {heading, tagline, description} of homepage) {
+  assert.doesNotMatch([heading, tagline, description].join(' '), /\d|\b(?:twenty|nine|toolbox)\b|工具箱|[一二三四五六七八九十]+[个款项]/i)
+}
 for (const t of tools) {
-  assert.ok(locked.some(line=>line.startsWith(t.id+' ') && /^[a-f0-9]{40}$/.test(line.slice(t.id.length+1))),t.id)
+  const {title,body} = tutorials[t.id]
+  for (const pair of [title,body]) {
+    assert.equal(pair.length,2,t.id)
+    assert.ok(pair.every(term=>term.trim()),t.id)
+    assert.notEqual(pair[0],pair[1],t.id)
+  }
+  assert.match(revisions.get(t.id), /^[a-f0-9]{40}$/, t.id)
+  assert.ok(readFileSync('licenses/'+t.id+'.txt').equals(readFileSync('output/clean/'+t.id+'/LICENSE')), 'Missing license for '+t.id)
+  assert.ok(groups[t.group] && t.group > 0)
 }
 for(const lang of [0,1]){
   const home=readFileSync('.'+pathFor(null,lang)+'index.html','utf8')
@@ -14,17 +32,29 @@ for(const lang of [0,1]){
   assert.ok(intro?.includes('<h1>'+escape(copy.heading)+'<span'), 'Homepage heading')
   assert.ok(intro.includes('<p>'+escape(copy.tagline)+'</p>'), 'Homepage tagline')
   assert.ok(home.includes('property="og:image" content="'+host+'/share/'+copy.card+'.png"'))
-  const cards=[...home.matchAll(/<article data-group="\d+" data-search="([^"]+)">/g)]
+  for (const view of [...views, 'saved']) assert.equal(home.split('data-view="'+view+'"').length, 2)
+  assert.equal(home.split('data-save hidden').length, tools.length+1)
+  for (const t of tools) assert.equal(home.split('data-project="'+t.id+'"').length, 2)
+  const cards=[...home.matchAll(/<article data-group="\d+" data-search="([^"]+)" data-project=/g)]
   assert.equal(cards.length,tools.length)
   for(const t of tools){
     const entry=cards.find(card=>card[1].startsWith(t.id.toLowerCase()+' '))
     assert.ok(entry,'Missing card for '+t.id)
-    for(const term of [...t.title,...t.detail,...t.example,...t.followUp.title,...t.followUp.body]){
+    for(const term of [...t.title,...t.detail,...t.example,...t.followUp.title,...t.followUp.body,...tutorials[t.id].title,...tutorials[t.id].body]){
       assert.ok(entry[1].includes(escape(term.normalize('NFKC').toLowerCase())),'Stale search index for '+t.id)
     }
     const guide=readFileSync('.'+pathFor(t,lang)+'index.html','utf8')
     assert.ok(guide.includes('<h3>'+escape(t.followUp.title[lang])+'</h3>'), 'Missing second example for '+t.id)
     assert.ok(guide.includes('<p>'+escape(t.followUp.body[lang])+'</p>'), 'Stale second example for '+t.id)
+    assert.ok(guide.includes('data-names="'+tools.map(a=>a.id).join(' ')+'"'))
+    assert.ok(guide.includes('class="go" data-project="'+t.id+'"'))
+    assert.equal(guide.split('data-save hidden').length, 2)
+    assert.ok(guide.includes('class="back" data-view="'+views[t.group]+'"'))
+    const example = tutorials[t.id]
+    assert.ok(guide.includes('<h2>'+escape(example.title[lang])+'</h2>'),'Missing third example for '+t.id)
+    assert.ok(guide.includes('<p>'+escape(example.body[lang])+'</p>'),'Stale third example for '+t.id)
+    for (const step of t.steps) assert.ok(guide.includes('<li>'+escape(step[lang])+'</li>'),'Stale step for '+t.id)
+    for (const paragraph of [t.answer,t.note]) assert.ok(guide.includes('<p>'+escape(paragraph[lang])+'</p>'),'Stale FAQ for '+t.id)
     const image = '/assets/'+t.id+(lang && t.zhImage ? '.zh' : '')+'.png'
     for (const page of [home,guide]) {
       assert.ok(page.includes('class="preview" src="'+image+'"'), 'Missing localized preview '+image)

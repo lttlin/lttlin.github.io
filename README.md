@@ -2,9 +2,9 @@
 
 [Open the collection](https://lttlin.github.io/) · [中文版](https://lttlin.github.io/zh/)
 
-Twenty browser projects by lttlin. Start with a locked room, draw a mountain range or print a box that fits a sheet of paper.
+Open-source projects by lttlin. Start with a locked room, draw a mountain range or print a box that fits a sheet of paper.
 
-| Tool | Try it | Guide |
+| Project | Try it | Guide |
 | --- | --- | --- |
 | [MapDoctor](https://github.com/lttlin/MapDoctor) | [Tile map editor and solvability checker](https://lttlin.github.io/MapDoctor/) | [EN](https://lttlin.github.io/tools/mapdoctor/) · [中文](https://lttlin.github.io/zh/tools/mapdoctor/) |
 | [GameForge](https://github.com/lttlin/GameForge) | [Procedural low-poly 3D asset generator](https://lttlin.github.io/GameForge/) | [EN](https://lttlin.github.io/tools/gameforge/) · [中文](https://lttlin.github.io/zh/tools/gameforge/) |
@@ -27,6 +27,24 @@ Twenty browser projects by lttlin. Start with a locked room, draw a mountain ran
 | [HourWeave](https://github.com/lttlin/HourWeave) | [Meeting times across three cities](https://lttlin.github.io/HourWeave/) | [EN](https://lttlin.github.io/tools/hourweave/) · [中文](https://lttlin.github.io/zh/tools/hourweave/) |
 | [FoldCarton](https://github.com/lttlin/FoldCarton) | [Printable carton nets](https://lttlin.github.io/FoldCarton/) | [EN](https://lttlin.github.io/tools/foldcarton/) · [中文](https://lttlin.github.io/zh/tools/foldcarton/) |
 
+## Find a project
+
+Press `/` to search titles, examples and features in English or Chinese. Escape clears the search. Category links such as [Art & print](https://lttlin.github.io/#art) also work on the [Chinese homepage](https://lttlin.github.io/zh/#art).
+
+Select the bookmark on a project card or in its guide to add it to [Saved](https://lttlin.github.io/#saved). A guide opened from a category or Saved links back to the same view, even after a language switch. The site stores project names and your landscape preference in this browser. Search text stays out of links and local storage. If storage is unavailable, bookmarks last only for the current page.
+
+## Check bookmarks in a browser
+
+With Playwright CLI installed, open the local preview in a disposable browser session. For a preview on port 4173, run the following from this repository.
+
+```sh
+playwright-cli -s=gallery-check open http://127.0.0.1:4173/
+playwright-cli -s=gallery-check run-code --filename=src/check-browser.js
+playwright-cli -s=gallery-check close
+```
+
+The check uses fresh contexts for both languages and simulates unavailable storage and a full quota. It covers search, filtering, a guide visit, the language switch and keyboard focus after removing a bookmark.
+
 ## Publishing model
 
 The site at the root is served from this repository’s main branch. Each live tool at its case-sensitive project path is served from the corresponding repository’s gh-pages branch. The guides live here and work without client-side rendering. Launching a tool requires JavaScript.
@@ -45,7 +63,9 @@ node src/check.mjs
 
 The build uses git archives of pinned commits and locked npm dependencies. Generated app files stay under ignored output directories. Run a local HTTP server at the repository root to preview the site. Preview each tool under /output/publish/Name/ locally. The site’s direct launch links use project paths on the live host.
 
-The Chinese homepage and guides use the screenshots named by `zhImage` in `src/tools.mjs`. The two Chinese-only tools share one screenshot across both guides. Run the renderer after updating a pinned screenshot, then check both language versions.
+Each guide adds a hands-on example from [tutorials.mjs](src/tutorials.mjs). Update both languages when a feature changes. The renderer indexes the examples in English and Chinese, so either language works on both homepages.
+
+The Chinese homepage and guides use the screenshots named by `zhImage` in `src/tools.mjs` and `src/experiments.mjs`. The two Chinese-only tools share one screenshot across both guides. Run the renderer after updating a pinned screenshot, then check both language versions.
 
 For artwork changes, capture the relevant /output/cards/Name.html at 1200 × 630 into share/Name.png once the local font and image have loaded. The homepage cards are named lttlin and lttlin-zh. Their headings and captions come from the same copy as the English and Chinese homepages in [pages.mjs](src/pages.mjs). Commit the generated site, guides and preview images alongside their source.
 
@@ -58,4 +78,4 @@ node src/check.mjs --live
 
 ## Attribution
 
-The skyline is adapted from the [profile renderer](https://github.com/lttlin/lttlin). Product icons and screenshots come from their respective repositories. See [license notices](licenses/) and the [Manrope font license](assets/Manrope-OFL.txt). No third-party analytics are embedded.
+The skyline is adapted from the [profile renderer](https://github.com/lttlin/lttlin). Product icons and screenshots come from their respective repositories. The renderer copies each pinned license and preserves existing license links. See [license notices](licenses/) and the [Manrope font license](assets/Manrope-OFL.txt). No third-party analytics are embedded.
