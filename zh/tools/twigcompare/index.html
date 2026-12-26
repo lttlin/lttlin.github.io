@@ -52,7 +52,8 @@
 <a class="screen" href="/TwigCompare/"><img loading="eager" class="preview" src="/assets/TwigCompare.zh.png" alt="TwigCompare · 按路径对比 JSON"></a></div>
 <div class="reading"><section><h2>总重为什么加不起来了？</h2><ol><li>载入示例，查看五处变化。</li><li>勾选仅类型变化，重量从 720 变成了 &quot;720&quot;。</li><li>核对路径 /cargo/weight。取消筛选后重新查看五处变化。</li></ol>
 <h3>检查嵌套数组</h3>
-<p>取消仅类型变化，搜索 /stops，查看第二个港口发生了什么变化。</p></section>
+<p>取消仅类型变化，搜索 /stops，查看第二个港口发生了什么变化。</p>
+<h3>把差异转成 JSON 补丁</h3><p>载入按 ID 匹配的数组示例，点「预览补丁」。搜索 A1 后，RFC 6902 补丁仍包含完整四步。交换左右输入，可查看反向补丁。</p></section>
 <section><h2>按 ID 跟踪换过位置的记录</h2>
 <p>打开按 id 匹配的示例。两件货物调换了位置，实际差异有三处。输入 A1 追踪其中一件。筛选只影响屏幕显示，完整报告始终包含全部差异、配对和警告。</p>
 <h3>键的顺序会影响结果吗？</h3><p>对象键的顺序不影响结果。数组默认按下标比较，填入唯一标识字段可以跟踪移动过的元素。</p><p>使用 JavaScript 数字。长编号请用字符串。报告带有真实字段值，分享前请核对。</p></section></div>

@@ -1,3 +1,4 @@
+import { practice } from './practice.mjs'
 import { tutorials } from './tutorials.mjs'
 import { readFileSync, existsSync } from 'node:fs'
 import assert from 'node:assert/strict'
@@ -9,6 +10,7 @@ const revisions = new Map(locked.map(line => line.split(' ')))
 assert.equal(revisions.size, tools.length)
 assert.equal(new Set(tools.map(t => t.id)).size, tools.length)
 assert.deepEqual(Object.keys(tutorials).sort(), tools.map(t => t.id).sort())
+assert.deepEqual(Object.keys(practice).sort(), tools.map(t => t.id).sort())
 assert.equal(new Set(views).size, groups.length)
 assert.ok(!views.includes('saved'))
 for (const {heading, tagline, description} of homepage) {
@@ -16,7 +18,7 @@ for (const {heading, tagline, description} of homepage) {
 }
 for (const t of tools) {
   const {title,body} = tutorials[t.id]
-  for (const pair of [title,body]) {
+  for (const pair of [title,body,practice[t.id].title,practice[t.id].body,practice[t.id].alt]) {
     assert.equal(pair.length,2,t.id)
     assert.ok(pair.every(term=>term.trim()),t.id)
     assert.notEqual(pair[0],pair[1],t.id)
@@ -35,12 +37,14 @@ for(const lang of [0,1]){
   for (const view of [...views, 'saved']) assert.equal(home.split('data-view="'+view+'"').length, 2)
   assert.equal(home.split('data-save hidden').length, tools.length+1)
   for (const t of tools) assert.equal(home.split('data-project="'+t.id+'"').length, 2)
+  assert.equal(home.split('data-preview data-title=').length, tools.length+1)
+  assert.equal(home.split('<dialog class="viewer"').length, 2)
   const cards=[...home.matchAll(/<article data-group="\d+" data-search="([^"]+)" data-project=/g)]
   assert.equal(cards.length,tools.length)
   for(const t of tools){
     const entry=cards.find(card=>card[1].startsWith(t.id.toLowerCase()+' '))
     assert.ok(entry,'Missing card for '+t.id)
-    for(const term of [...t.title,...t.detail,...t.example,...t.followUp.title,...t.followUp.body,...tutorials[t.id].title,...tutorials[t.id].body]){
+    for(const term of [...t.title,...t.detail,...t.example,...t.followUp.title,...t.followUp.body,...tutorials[t.id].title,...tutorials[t.id].body,...practice[t.id].title,...practice[t.id].body]){
       assert.ok(entry[1].includes(escape(term.normalize('NFKC').toLowerCase())),'Stale search index for '+t.id)
     }
     const guide=readFileSync('.'+pathFor(t,lang)+'index.html','utf8')
@@ -50,6 +54,13 @@ for(const lang of [0,1]){
     assert.ok(guide.includes('class="go" data-project="'+t.id+'"'))
     assert.equal(guide.split('data-save hidden').length, 2)
     assert.ok(guide.includes('class="back" data-view="'+views[t.group]+'"'))
+    const tip = practice[t.id]
+    const suffix = lang && t.zhImage ? '.zh.png' : '.png'
+    const screen = '/assets/examples/'+t.id+suffix
+    assert.ok(home.includes('data-image="'+screen+'" data-description="'+escape(tip.alt[lang])+'"'), t.id)
+    assert.ok(readFileSync('.'+screen).equals(readFileSync('output/clean/'+t.id+'/docs/practice'+suffix)), t.id)
+    assert.ok(home.includes('data-title="'+escape(tip.title[lang])+'" data-tip="'+escape(tip.body[lang])+'"'), t.id)
+    assert.ok(guide.includes('<h3>'+escape(tip.title[lang])+'</h3><p>'+escape(tip.body[lang])+'</p>'), t.id)
     const example = tutorials[t.id]
     assert.ok(guide.includes('<h2>'+escape(example.title[lang])+'</h2>'),'Missing third example for '+t.id)
     assert.ok(guide.includes('<p>'+escape(example.body[lang])+'</p>'),'Stale third example for '+t.id)

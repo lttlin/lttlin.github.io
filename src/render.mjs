@@ -1,3 +1,4 @@
+import { practice } from './practice.mjs'
 import { tutorials } from './tutorials.mjs'
 import { readFileSync,writeFileSync,copyFileSync,mkdirSync } from 'node:fs'
 import { dirname } from 'node:path'
@@ -11,12 +12,15 @@ function write(file, value) {
 }
 function asset(file,to) { copyFileSync(file, 'assets/'+to) }
 mkdirSync('licenses',{recursive:true})
+mkdirSync('assets/examples',{recursive:true})
 const appRoot = 'output/clean/'
 for (const t of tools) {
   const src = appRoot+t.id+'/'
   copyFileSync(src+'LICENSE','licenses/'+t.id+'.txt')
   asset(src+'docs/'+t.image,t.id+'.png')
   if (t.zhImage) asset(src+'docs/'+t.zhImage,t.id+'.zh.png')
+  asset(src+'docs/practice.png','examples/'+t.id+'.png')
+  if (t.zhImage) asset(src+'docs/practice.zh.png','examples/'+t.id+'.zh.png')
   if (t.icon) asset(src+t.icon,t.id+'.svg')
   else {
     const icon = readFileSync(src+'index.html','utf8').match(/data:image\/svg\+xml,([^"]+)/)
@@ -31,6 +35,8 @@ for(const [key,seed] of [['dusk','lttlin'],['dawn','lttLin']]){
   write('assets/'+key+'.svg',execFileSync(process.execPath,['src/landscape.mjs',seed]))
 }
 const paths = {
+  close: 'm6 6 12 12M6 18 18 6',
+  expand: 'M14 4h6v6M4 14v6h6M20 4l-6.5 6.5M4 20l6.5-6.5',
   bookmark: 'M6 3.75h12v16.5l-6-3.85-6 3.85z',
   external:'M6 18 18 6M7 6h11v11', arrow:'M4 12h16m-6-6 6 6-6 6', back:'M20 12H4m6-6-6 6 6 6',
   search:'M20 20l-5-5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z',
@@ -74,11 +80,37 @@ const cover = (t,l,loading='eager') => `<img loading="${loading}" class="preview
 const bookmark = (t,l) => `<button type="button" data-save hidden aria-label="${l?'收藏 '+t.id:'Save '+t.id}" aria-pressed="false">${icon('bookmark')}</button>`
 const storageNotice = l => `<p class="storage-note" hidden role="status">${l?'浏览器无法保存收藏。收藏只在当前页面有效。':'Your browser could not save bookmarks. They will last until you leave this page.'}</p>
 <div class="sr" role="status" aria-atomic="true"></div>`
+function viewer(l) {
+  return `<dialog class="viewer" aria-labelledby="viewer-name">
+<div class="viewer-bar">
+<h2 id="viewer-name" aria-live="polite" aria-atomic="true"></h2>
+<div class="modes" role="group" aria-label="${l?'截图内容':'Screenshot'}">
+<button type="button" data-example="yes" aria-pressed="true">${l?'操作示例':'Example'}</button>
+<button type="button" data-example="no" aria-pressed="false">${l?'工作区':'Workspace'}</button>
+</div>
+<div class="browse">
+<button type="button" data-step="-1" aria-label="${l?'上一个作品':'Previous project'}" aria-keyshortcuts="ArrowLeft">${icon('back')}</button>
+<span class="position"></span>
+<button type="button" data-step="1" aria-label="${l?'下一个作品':'Next project'}" aria-keyshortcuts="ArrowRight">${icon('arrow')}</button>
+</div>
+<button type="button" class="dismiss" autofocus aria-label="${l?'关闭预览':'Close preview'}">${icon('close')}</button>
+</div>
+<div class="viewer-body">
+<div class="canvas" role="region" aria-label="${l?'项目截图':'Project screenshot'}"><button class="zoom" type="button" aria-pressed="false" aria-label="${l?'原尺寸查看截图':'Show full-size screenshot'}"><img alt="" draggable="false"></button></div>
+<div class="viewer-caption">
+<div><h3></h3><p></p></div>
+<div class="viewer-links"><a class="viewer-guide">${l?'示例与用法':'Quick guide'} ${icon('arrow')}</a>
+<a class="viewer-open">${l?'打开项目':'Open project'} ${icon('external')}</a></div>
+</div></div></dialog>`
+}
+
 function card(t,l,i){
-  const terms = [t.id, ...t.title, ...t.pitch, ...t.detail, ...t.example, ...t.followUp.title, ...t.followUp.body, ...tutorials[t.id].title, ...tutorials[t.id].body, t.topics, t.former || '']
+  const tip = practice[t.id]
+  const terms = [t.id, ...t.title, ...t.pitch, ...t.detail, ...t.example, ...t.followUp.title, ...t.followUp.body, ...tutorials[t.id].title, ...tutorials[t.id].body, ...tip.title, ...tip.body, t.topics, t.former || '']
   const index = terms.join(' ').normalize('NFKC').toLowerCase()
   return `<article data-group="${t.group}" data-search="${escape(index)}" data-project="${t.id}">
-<a class="screen" href="/${t.id}/" aria-label="${l?'打开':'Launch '}${t.id}">${cover(t,l,i<3?'eager':'lazy')}<span>${l?'打开项目':'Open project'} ${icon('external')}</span></a>
+<div class="cover"><a class="screen" href="/${t.id}/" aria-label="${l?'打开':'Launch '}${t.id}">${cover(t,l,i<3?'eager':'lazy')}<span>${l?'打开项目':'Open project'} ${icon('external')}</span></a>
+<button type="button" hidden data-preview data-title="${escape(tip.title[l])}" data-tip="${escape(tip.body[l])}" data-image="/assets/examples/${t.id}${l && t.zhImage ? '.zh' : ''}.png" data-description="${escape(tip.alt[l])}" aria-haspopup="dialog" aria-label="${l?'预览 ':'Preview '}${t.id}" title="${l?'预览与示例':'Preview and example'}">${icon('expand')}</button></div>
 <h2><a href="/${t.id}/">${logo(t)}${t.id}${icon('external')}</a></h2>
 <p>${escape(t.pitch[l])}</p>
 <div class="actions"><a data-guide href="${pathFor(t,l)}">${l?'示例与用法':'Quick guide'} ${icon('arrow')}</a><a href="${git}/${t.id}">${icon('code')}${l?'源码':'Source'}</a>
@@ -103,11 +135,13 @@ ${header(null,l)}
 ${storageNotice(l)}
 <div class="gallery">${tools.map((t,i)=>card(t,l,i)).join('\n')}</div>
 <div class="empty" hidden><p>${l?'没有找到匹配的项目。':'No projects match this search.'}</p><button>${l?'查看全部项目':'Show all projects'}</button></div>
+${viewer(l)}
 <noscript><p>${l?'阅读用法无需 JavaScript，体验项目时请启用。':'Enable JavaScript to run the projects. Guides work without it.'}</p></noscript>
 </main>`)
 }
 function guide(t,l) {
   const example = tutorials[t.id]
+  const tip = practice[t.id]
   const next = tools.filter(x=>x!==t && x.group===t.group).concat(tools.filter(x=>x!==t && x.group!==t.group)).slice(0,2)
   return shell(t,l,`<div class="sky">${header(t,l)}</div>
 <main id="content" class="wrap" data-names="${tools.map(a=>a.id).join(' ')}">
@@ -121,7 +155,8 @@ ${storageNotice(l)}</section>
 <a class="screen" href="/${t.id}/">${cover(t,l)}</a></div>
 <div class="reading"><section><h2>${escape(t.example[l])}</h2><ol>${t.steps.map(s=>'<li>'+escape(s[l])+'</li>').join('')}</ol>
 <h3>${escape(t.followUp.title[l])}</h3>
-<p>${escape(t.followUp.body[l])}</p></section>
+<p>${escape(t.followUp.body[l])}</p>
+<h3>${escape(tip.title[l])}</h3><p>${escape(tip.body[l])}</p></section>
 <section><h2>${escape(example.title[l])}</h2>
 <p>${escape(example.body[l])}</p>
 <h3>${escape(t.question[l])}</h3><p>${escape(t.answer[l])}</p><p>${escape(t.note[l])}</p></section></div>

@@ -52,7 +52,8 @@
 <a class="screen" href="/CueTrellis/"><img loading="eager" class="preview" src="/assets/CueTrellis.png" alt="CueTrellis · Subtitle timing repair"></a></div>
 <div class="reading"><section><h2>Give the ferry a pause</h2><ol><li>The first two captions overlap by 280 ms.</li><li>Check Trim to stop each earlier cue at the next start.</li><li>Shift by 250 ms. Export and check the first start time of 00:00:00,900.</li></ol>
 <h3>Test a negative offset</h3>
-<p>Move the example back one second. The export button stays disabled until every cue starts at or after zero.</p></section>
+<p>Move the example back one second. The export button stays disabled until every cue starts at or after zero.</p>
+<h3>Can viewers finish the line in time?</h3><p>Load the English example and set the minimum duration to 1,500 ms. Trim overlaps, then use F8 to jump from one warning to the next. Watch how the reading speed changes on cue 3.</p></section>
 <section><h2>Correct gradual subtitle drift</h2>
 <p>Load the example and choose Two-point sync. Leave the first cue at 00:00:00,650 and move the fifth to 00:00:09,010. Before trimming, the third cue now runs from 00:00:04,500 to 00:00:06,799.</p>
 <h3>Does it overwrite the source?</h3><p>Timing changes go to a fresh SRT. The text area continues to show the source.</p><p>Use numbered UTF-8 cues with strictly increasing starts, up to 2,000 cues and 500 KB per file.</p></section></div>

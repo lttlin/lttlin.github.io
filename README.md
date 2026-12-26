@@ -31,19 +31,21 @@ Open-source projects by lttlin. Start with a locked room, draw a mountain range 
 
 Press `/` to search titles, examples and features in English or Chinese. Escape clears the search. Category links such as [Art & print](https://lttlin.github.io/#art) also work on the [Chinese homepage](https://lttlin.github.io/zh/#art).
 
+The expand button on each screenshot opens a larger preview with an example to try. Switch between Example and Workspace to see the result and the starting point. Use the left and right arrows to browse the filtered results. Select the image to inspect it at its original size. Escape returns to the fitted image, then closes the preview. The screenshot itself still opens the project from the gallery.
+
 Select the bookmark on a project card or in its guide to add it to [Saved](https://lttlin.github.io/#saved). A guide opened from a category or Saved links back to the same view, even after a language switch. The site stores project names and your landscape preference in this browser. Search text stays out of links and local storage. If storage is unavailable, bookmarks last only for the current page.
 
-## Check bookmarks in a browser
+## Check previews and bookmarks in a browser
 
 With Playwright CLI installed, open the local preview in a disposable browser session. For a preview on port 4173, run the following from this repository.
 
 ```sh
-playwright-cli -s=gallery-check open http://127.0.0.1:4173/
+playwright-cli -s=gallery-check open http://127.0.0.1:4173/ --browser=webkit
 playwright-cli -s=gallery-check run-code --filename=src/check-browser.js
 playwright-cli -s=gallery-check close
 ```
 
-The check uses fresh contexts for both languages and simulates unavailable storage and a full quota. It covers search, filtering, a guide visit, the language switch and keyboard focus after removing a bookmark.
+The check uses fresh contexts for both languages and simulates unavailable storage and a full quota. It covers search, filtered preview navigation, zoom, focus restoration, a guide visit, the language switch and keyboard focus after removing a bookmark.
 
 ## Publishing model
 

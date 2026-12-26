@@ -52,7 +52,8 @@
 <a class="screen" href="/TwigCompare/"><img loading="eager" class="preview" src="/assets/TwigCompare.png" alt="TwigCompare · JSON changes by path"></a></div>
 <div class="reading"><section><h2>Why did the total stop adding up?</h2><ol><li>Load Example. Compare the five changes.</li><li>Turn on Type only. The weight changed from 720 to &quot;720&quot;.</li><li>Check the path /cargo/weight. Clear the filter to see all five changes again.</li></ol>
 <h3>Check a nested array</h3>
-<p>Clear Type only and enter /stops in the filter. The second port changed.</p></section>
+<p>Clear Type only and enter /stops in the filter. The second port changed.</p>
+<h3>Turn a comparison into a JSON Patch</h3><p>Open the array example and preview the RFC 6902 patch. Filter for A1. The patch still contains all four operations. Swap the inputs to see how to undo the changes.</p></section>
 <section><h2>Match array items by ID</h2>
 <p>Choose Try matching by id. Two cargo items moved. Check the three changes, then filter by A1 to follow one item. The full report includes all changes, matched pairs and warnings, even with the filter on.</p>
 <h3>Does key order matter?</h3><p>Object key order is ignored. Arrays use positions by default. Enter a field with a unique ID to track items when they move.</p><p>Uses JavaScript numbers. Keep long IDs in strings. Reports contain actual values, so review them before sharing.</p></section></div>

@@ -55,7 +55,132 @@ function mark(item, id) {
   return marked
 }
 
+// The preview follows the current filter, including changes from another tab.
+function setupViewer() {
+  const dialog = document.querySelector('.viewer')
+  if (!dialog || typeof dialog.showModal !== 'function') return () => {}
+  const find = selector => dialog.querySelector(selector)
+  const canvas = find('.canvas')
+  const zoom = find('.zoom')
+  const image = find('img')
+  const body = find('.viewer-body')
+  const close = find('.dismiss')
+  const visible = () => items.filter(item => !item.hidden)
+  let current, position, example = true
+  const modes = [...dialog.querySelectorAll('[data-example]')]
+
+  function magnify(on, event) {
+    const bounds = image.getBoundingClientRect()
+    const scale = Math.min(bounds.width / image.naturalWidth, bounds.height / image.naturalHeight)
+    const x = event?.detail ? (event.clientX - bounds.left - bounds.width / 2) / scale : 0
+    const y = event?.detail ? (event.clientY - bounds.top - bounds.height / 2) / scale : 0
+    zoom.setAttribute('aria-pressed', String(on))
+    if (on) {
+      canvas.focus({ preventScroll: true })
+      const centerX = (canvas.scrollWidth - canvas.clientWidth) / 2
+      const centerY = (canvas.scrollHeight - canvas.clientHeight) / 2
+      canvas.scrollTo(centerX + x, centerY + y)
+    } else {
+      canvas.scrollTo(0, 0)
+      zoom.focus({ preventScroll: true })
+    }
+  }
+  function show(item) {
+    const group = visible()
+    current = item
+    position = group.indexOf(item)
+    const cover = item.querySelector('.preview')
+    const caption = item.querySelector('[data-preview]')
+    find('#viewer-name').textContent = item.dataset.project
+    find('.position').textContent = (position + 1) + ' / ' + group.length
+    if (group.length === 1 && document.activeElement.matches('[data-step]')) close.focus()
+    find('.browse').hidden = group.length === 1
+    find('h3').textContent = caption.dataset.title
+    find('p').textContent = caption.dataset.tip
+    find('.viewer-guide').href = item.querySelector('[data-guide]').href
+    find('.viewer-open').href = item.querySelector('.screen').href
+    for (const button of modes) {
+      button.setAttribute('aria-pressed', String(example === (button.dataset.example === 'yes')))
+    }
+    const src = example ? caption.dataset.image : cover.getAttribute('src')
+    if (image.getAttribute('src') !== src) {
+      image.alt = example ? caption.dataset.description : cover.alt
+      image.src = src
+      zoom.setAttribute('aria-pressed', 'false')
+      canvas.scrollTo(0, 0)
+      body.scrollTo(0, 0)
+    }
+  }
+  function step(delta) {
+    const group = visible()
+    if (group.length > 1) show(group[(position + delta + group.length) % group.length])
+  }
+  for (const item of items) {
+    const trigger = item.querySelector('[data-preview]')
+    trigger.hidden = false
+    trigger.onclick = () => {
+      example = true
+      show(item)
+      dialog.showModal()
+      body.scrollTo(0, 0)
+    }
+  }
+  for (const button of dialog.querySelectorAll('[data-step]')) {
+    button.onclick = () => step(Number(button.dataset.step))
+  }
+  for (const button of modes) {
+    button.onclick = () => {
+      example = button.dataset.example === 'yes'
+      show(current)
+    }
+  }
+  image.onerror = () => {
+    if (example) {
+      example = false
+      show(current)
+    }
+  }
+  zoom.onclick = event => {
+    if (image.naturalWidth) magnify(zoom.getAttribute('aria-pressed') !== 'true', event)
+  }
+  canvas.tabIndex = -1
+  close.onclick = () => dialog.close()
+  let outside = false
+  dialog.onpointerdown = event => { outside = event.target === dialog }
+  dialog.onclick = event => {
+    if (outside && event.target === dialog) dialog.close()
+    outside = false
+  }
+  dialog.onkeydown = event => {
+    if (event.defaultPrevented || event.isComposing || event.altKey || event.metaKey || event.ctrlKey) return
+    if (zoom.getAttribute('aria-pressed') === 'true' && canvas.contains(event.target)) {
+      if (event.key === 'Escape' || (event.target === canvas && event.key === 'Enter')) {
+        event.preventDefault()
+        magnify(false)
+      }
+      return
+    }
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault()
+      step(event.key === 'ArrowRight' ? 1 : -1)
+    }
+  }
+  dialog.onclose = () => {
+    if (dialog.open) return
+    zoom.setAttribute('aria-pressed', 'false')
+    const focus = current.hidden ? document.querySelector('.empty button') : current.querySelector('[data-preview]')
+    focus.focus()
+  }
+  return () => {
+    if (!dialog.open) return
+    const group = visible()
+    if (!group.length) dialog.close()
+    else show(current.hidden ? group[Math.min(position, group.length - 1)] : current)
+  }
+}
+
 function setupGallery() {
+  const syncPreview = setupViewer()
   const search = controls.querySelector('input')
   const groups = [...controls.querySelectorAll('[data-filter]')]
   const empty = document.querySelector('.empty')
@@ -86,6 +211,7 @@ function setupGallery() {
     const count = zh ? '找到 '+total+' 个项目' : total + (total === 1 ? ' project' : ' projects')
     status.textContent = message ? message + (zh ? '。' : '. ') + count : count
     for (const button of groups) button.setAttribute('aria-pressed', String(group === button.dataset.filter))
+    syncPreview()
     language.setAttribute('href', alternate + fragment)
   }
   function choose(button) {
@@ -100,7 +226,7 @@ function setupGallery() {
   }
   search.addEventListener('input', () => filter())
   document.addEventListener('keydown', event => {
-    if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return
+    if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || document.querySelector('.viewer[open]')) return
     if (event.key === '/' && !event.target.closest?.('input,textarea,select,[contenteditable]')) {
       event.preventDefault()
       search.focus()

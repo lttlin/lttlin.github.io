@@ -52,7 +52,8 @@
 <a class="screen" href="/SprigFrames/"><img loading="eager" class="preview" src="/assets/SprigFrames.png" alt="SprigFrames · Pixel art editor and sprite sheet generator"></a></div>
 <div class="reading"><section><h2>Make a chest open and close</h2><ol><li>Choose the chest preset and enter seed 1208. Generate the six starting frames.</li><li>Open Timeline and try Ping-pong loop. Turn on onion skin to adjust a highlight in the return frames.</li><li>Export Sprite sheet for the PNG strip and Frame data for the coordinates and timing.</li></ol>
 <h3>Draw with two mirror axes</h3>
-<p>Add a blank frame. Press X and Y to enable both mirror axes, then draw a dot away from the centre. A single undo removes all four dots.</p></section>
+<p>Add a blank frame. Press X and Y to enable both mirror axes, then draw a dot away from the centre. A single undo removes all four dots.</p>
+<h3>Move a whole loop by a few pixels</h3><p>Generate a tile with seed 3360. Press M, select all frames and move four pixels right and up. Switch between wrapping and transparent edges to see which pixels would be lost.</p></section>
 <section><h2>Replace a color across frames</h2>
 <p>Generate the oak with seed 4820. On frame one, open Replace color index with C and try 10 → 21. Compare the 232 matching pixels in this frame with 1,372 across all six frames. Undo once to restore them all.</p>
 <h3>Which PNG sprite sheets can I edit?</h3><p>Use a 48 × 48 PNG or a 48-pixel-high horizontal strip with up to 24 frames and no gaps. The strip can contain 24 opaque colors plus full transparency.</p><p>Save a .pixelforge project to keep your palette order and playback speed. A PNG alone has no frame timing.</p></section></div>
